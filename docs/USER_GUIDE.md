@@ -21,8 +21,10 @@ The folder of the saved `.3dm` is the work folder. LoopFlow creates, next to it:
 ```text
 _LoopFlow_Config/loopflow_R2B/
   live/      ← camera, lights
-  models/    ← R2B.3dm, stamped selection 3dms
+  models/    ← R2B.3dm, the previous file kept as R2B_YYMMDD_HHMMSS.3dm, stamped selection 3dms
 ```
+
+Running `RBModels` again renames the previous `R2B.3dm` and leaves it in the same folder. Blender still reads the file without a stamp. The times are listed in `r2b_models.log` beside `r2b.log`.
 
 Point Blender’s Work Folder at the **same folder as the `.3dm`** (not inside `_LoopFlow_Config`). The Sync zip defaults to `Documents\LoopFlow\Rhino to Blender Sync`; if that folder is missing, any formal Rhino command copies it there again. Move the whole project folder when you change computers.
 

@@ -21,8 +21,10 @@
 ```text
 _LoopFlow_Config/loopflow_R2B/
   live/      ← 相機、燈光
-  models/    ← R2B.3dm、選取物件的時戳 3dm
+  models/    ← R2B.3dm、上一份留下的 R2B_YYMMDD_HHMMSS.3dm、選取物件的時戳 3dm
 ```
+
+再次執行 `RBModels` 時，上一份 `R2B.3dm` 會改名留在同一層。Blender 仍讀沒有時戳的 `R2B.3dm`。時間對照在設定根的 `r2b_models.log`。
 
 Blender 的 Work Folder 請指到**與 `.3dm` 同一層**（不是指進 `_LoopFlow_Config` 裡面）。Sync zip 預設在「文件\LoopFlow\Rhino to Blender Sync」；這個資料夾不見時，跑任一正式指令會再拷一份。換電腦時把整個專案資料夾一起搬即可。
 

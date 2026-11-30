@@ -5,15 +5,17 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Set, Tuple
 
-from foundation.atomic import atomic_publish_from_pending, atomic_publish_json
+from foundation.atomic import atomic_publish_json
 from foundation.block_payload import empty_blocks_payload, validate_blocks_file
 from foundation.log import append_log
+from foundation.model_history import publish_keeping_previous
 from foundation.model_payload import validate_model_3dm
 from foundation.paths import (
     blocks_path,
     config_root_for_document,
     ensure_config_layout,
     model_path,
+    models_log_path,
     pending_path_for,
     require_saved_document_path,
 )
@@ -324,8 +326,12 @@ def publish_models_once(
                 pass
             return exported
 
-        published = atomic_publish_from_pending(
-            final, pending_path=pending, validate=validate_model_3dm
+        published = publish_keeping_previous(
+            final,
+            pending=pending,
+            validate=validate_model_3dm,
+            history_log=models_log_path(root),
+            lock_hint="; close any open R2B.3dm and retry after Dropbox sync",
         )
         blocks_payload = empty_blocks_payload()
         if isinstance(exported.data, dict) and exported.data.get("blocks"):
@@ -349,8 +355,14 @@ def publish_models_once(
             sticky[_STICKY_EXCLUDE_TOKEN] = token
             if kinds_labels is not None:
                 sticky[_STICKY_LAST_TYPES] = kinds_labels
+            kept = ""
+            if isinstance(published.data, dict) and published.data.get("backup"):
+                kept = Path(published.data["backup"]).name
+            message = "Published {} objects → {}".format(len(ids), final)
+            if kept:
+                message += " (kept {})".format(kept)
             return Result.success(
-                "Published {} objects → {}".format(len(ids), final),
+                message,
                 stage="publish_models",
                 data=str(final),
             )

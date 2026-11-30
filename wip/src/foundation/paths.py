@@ -20,6 +20,7 @@ MODELS_DIR_NAME = "models"
 # 已凍結檔名（見資料契約）
 CONFIG_FILE_NAME = "config.json"
 LOG_FILE_NAME = "r2b.log"
+MODELS_LOG_FILE_NAME = "r2b_models.log"
 CAMERA_FILE_NAME = "camera.json"
 LIGHT_FILE_NAME = "light.json"
 MODEL_FILE_NAME = "R2B.3dm"
@@ -190,6 +191,11 @@ def config_path(root: PathLike) -> Path:
 
 def log_path(root: PathLike) -> Path:
     return Path(root) / LOG_FILE_NAME
+
+
+def models_log_path(root: PathLike) -> Path:
+    """只記 RBModels 成功換檔。與 r2b.log 同層。"""
+    return Path(root) / MODELS_LOG_FILE_NAME
 
 
 def pending_path_for(final_path: PathLike) -> Path:
