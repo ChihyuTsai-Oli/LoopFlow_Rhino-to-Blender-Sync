@@ -32,7 +32,7 @@ Full command notes: [documentation](./docs/README.md).
 
 1. Open Rhino 8 or Rhino 9 and run `PackageManager`.
 2. Search for **`loopflow Rhino to Blender Sync`** and install.
-3. Or download `loopflow-rhino-to-blender-sync-3.1.2-rh8_0-win.yak` from [Releases](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Blender-Sync/releases) and install from file.
+3. Or download `loopflow-rhino-to-blender-sync-3.1.3-rh8_0-win.yak` from [Releases](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Blender-Sync/releases) and install from file.
 4. **Quit Rhino completely and reopen it.**
 5. Use the **LoopFlow R2B** tab. If it does not appear: **Tools → Options → Plug-ins**, enable **LoopFlow R2B**. If it still does not show, type `RBOpen` once.
 
@@ -64,7 +64,7 @@ If Windows says the file is in use: quit Blender, pause Dropbox, delete the left
 
 1. Save the `.3dm` (unpublished files cannot publish).
 2. Run `RBOpen` to check the config folder and last-good times.
-3. For models, run `RBModels` (with materials) or `RBObjects` (selection, no materials).
+3. For models, run `RBModels` (with materials) or `RBObjects` (selection, no materials). Another `RBModels` export keeps the previous file beside it as `R2B_YYMMDD_HHMMSS.3dm`. Blender still reads `R2B.3dm`. Times are in `r2b_models.log`.
 4. For camera or lights, turn auto-sync on, or push once.
 5. In Blender, point Work Folder at the same folder as the `.3dm`, then Sync / Update / Import.
 

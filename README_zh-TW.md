@@ -32,7 +32,7 @@ Rhino 端裝一份 `.yak`（內含 Blender Sync zip）。跑正式指令後，zi
 
 1. 開啟 Rhino 8 或 Rhino 9，命令列執行 `PackageManager`
 2. 搜尋畫面名 **`loopflow Rhino to Blender Sync`** 並安裝
-3. 或從 [Releases](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Blender-Sync/releases) 下載 `loopflow-rhino-to-blender-sync-3.1.2-rh8_0-win.yak`，在 Package Manager 選擇從檔案安裝
+3. 或從 [Releases](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Blender-Sync/releases) 下載 `loopflow-rhino-to-blender-sync-3.1.3-rh8_0-win.yak`，在 Package Manager 選擇從檔案安裝
 4. **完全關掉 Rhino 再開**
 5. 使用分頁 **LoopFlow R2B**。若沒出現：到 **Tools → Options → Plug-ins**（工具 → 選項 → 外掛程式）勾選 **LoopFlow R2B**。仍沒有時，命令列打一次 `RBOpen`
 
@@ -64,7 +64,7 @@ Rhino 端裝一份 `.yak`（內含 Blender Sync zip）。跑正式指令後，zi
 
 1. 把 `.3dm` 存檔（未存檔則無法發布）
 2. `RBOpen` 確認設定資料夾與各通道上次成功時間
-3. 需要模型時跑 `RBModels`（有材質）或 `RBObjects`（選取、無材質）
+3. 需要模型時跑 `RBModels`（有材質）或 `RBObjects`（選取、無材質）。再次匯出主模型時，上一份留在同一層，檔名 `R2B_YYMMDD_HHMMSS.3dm`。Blender 仍讀沒有時戳的 `R2B.3dm`。時間在 `r2b_models.log`
 4. 需要相機或燈光時再開自動同步，或手動推一次
 5. Blender 把作業資料夾指到與 `.3dm` 同一層，再按對應的 Sync／Update／Import
 

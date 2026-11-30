@@ -108,7 +108,16 @@ if (Test-Path -LiteralPath $ZipOut) {
     Remove-Item -LiteralPath $ZipOut -Force
 }
 [System.IO.Compression.ZipFile]::CreateFromDirectory($ZipTmp, $ZipOut)
-Set-Content -LiteralPath (Join-Path $Templates ".loopflow_yak_version") -Value "3.1.2" -Encoding ascii -NoNewline
+$ManifestPath = Join-Path $Spike "manifest.yml"
+$ManifestText = Get-Content -LiteralPath $ManifestPath -Raw
+if ($ManifestText -notmatch '(?m)^version:\s*(\S+)') {
+    throw "manifest.yml missing version"
+}
+$YakVersion = $Matches[1].Trim()
+if ([string]::IsNullOrWhiteSpace($YakVersion)) {
+    throw "manifest.yml version is empty"
+}
+Set-Content -LiteralPath (Join-Path $Templates ".loopflow_yak_version") -Value $YakVersion -Encoding ascii -NoNewline
 Write-Host "Staged Blender add-on zip"
 
 if (-not (Test-Path -LiteralPath $Yak)) {
