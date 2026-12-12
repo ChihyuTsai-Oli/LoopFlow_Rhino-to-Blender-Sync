@@ -24,51 +24,9 @@ Full command notes: [documentation](./docs/README.md).
 
 ## Quick start
 
-- [Tutorial playlist](https://www.youtube.com/playlist?list=PLiJmu8T_uzJJTnDl6HLSOFZ3DimkI9bV8) (not every video is updated yet)
+Install **loopflow Rhino to Blender Sync** through `PackageManager` in Rhino 8 or 9, restart Rhino, and run `RBOpen` once. In Blender, use **Edit → Preferences → Add-ons → Install from Disk** to install the zip in Documents\LoopFlow\Rhino to Blender Sync, then enable **Rhino to Blender Sync**.
 
-### Installation
-
-**Rhino**
-
-1. Open Rhino 8 or Rhino 9 and run `PackageManager`.
-2. Search for **`loopflow Rhino to Blender Sync`** and install.
-3. Or download `loopflow-rhino-to-blender-sync-3.1.3-rh8_0-win.yak` from [Releases](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Blender-Sync/releases) and install from file.
-4. **Quit Rhino completely and reopen it.**
-5. Use the **LoopFlow R2B** tab. If it does not appear: **Tools → Options → Plug-ins**, enable **LoopFlow R2B**. If it still does not show, type `RBOpen` once.
-
-Any formal command (toolbar or `RBOpen`) copies the Blender zip to `Documents\LoopFlow\Rhino to Blender Sync`. If that default folder is missing (for example you moved it), the command copies it again. After you install a new version, that command empties this product folder and copies the official files from the package. The same version does nothing while the folder is still there.
-
-**Blender**
-
-Use **Edit → Preferences → Add-ons → Install from Disk** (legacy Add-ons). Do not use Get Extensions.
-
-1. Remove or disable any leftover **import_3dm**, **LoopFlow Rhino to Blender Sync**, or **Rhino to Blender Sync**.
-2. **Quit Blender completely.** If Portable Blender lives on Dropbox, pause Dropbox first.
-3. Delete leftover folders if they exist (old names and the new ones):
-   - `portable\extensions\user_default\loopflow_r2b_sync`
-   - `portable\extensions\user_default\loopflow_r2b_sync@`
-   - `portable\scripts\addons\loopflow_r2b_sync`
-   - `portable\scripts\addons\loopflow_toolbox`
-   - `portable\extensions\user_default\r2b_sync`
-   - `portable\extensions\user_default\r2b_sync@`
-   - `portable\scripts\addons\r2b_sync`
-   - `portable\scripts\addons\r2b_toolbox`
-4. Run any Rhino product command so the zip is copied to `Documents\LoopFlow\Rhino to Blender Sync`. Use that new zip, not an old one.
-5. In Blender, open **Add-ons** (not Get Extensions) and **Install from Disk**. Pick the **zip** only.
-6. Enable **Rhino to Blender Sync**. N-panel tab **LoopFlow**, bar **Rhino to Blender Sync**.
-7. You do not need a separate Import Rhinoceros 3D add-on.
-
-If Windows says the file is in use: quit Blender, pause Dropbox, delete the leftover folders, and install again.
-
-## Basic workflow
-
-1. Save the `.3dm` (unpublished files cannot publish).
-2. Run `RBOpen` to check the config folder and last-good times.
-3. For models, run `RBModels` (with materials) or `RBObjects` (selection, no materials). Another `RBModels` export keeps the previous file beside it as `R2B_YYMMDD_HHMMSS.3dm`. Blender still reads `R2B.3dm`. Times are in `r2b_models.log`.
-4. For camera or lights, turn auto-sync on, or push once.
-5. In Blender, point Work Folder at the same folder as the `.3dm`, then Sync / Update / Import.
-
-Every step is started by you. If one channel fails, rerun that channel. You do not have to rebuild the whole scene.
+[Overview](./docs/USER_GUIDE.md) · [Commands](./docs/COMMANDS.md) · [Tutorials](https://www.youtube.com/playlist?list=PLiJmu8T_uzJJTnDl6HLSOFZ3DimkI9bV8)
 
 ## System requirements
 
