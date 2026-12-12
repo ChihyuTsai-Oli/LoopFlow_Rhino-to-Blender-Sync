@@ -137,13 +137,15 @@ Blender：Camera Auto On／Off／Push Once。自動開啟後會跟隨 Rhino 視�
 
 | 按鈕 | 說明 |
 |---|---|
-| **Sync Models** | 讀 `models/R2B.3dm`，重建 `R2B` 集合，掛基本 Principled（底色 `#F2F2F2FF`） |
+| **Sync Models** | 更新模型幾何與基本材質 |
 | **Update Models** | 幾何同樣重建，**不覆寫**已有同名材質 |
-| **Import Objects** | 選時戳 3dm，無材質、累加 |
+| **Import Objects** | 將選取物件累加到場景，不帶材質 |
 | **Camera Auto On／Off／Push Once** | 讀 `live/camera.json` |
 | **Light Auto On／Off／Sync Lights** | 讀 `live/light.json` |
 | **Open / Health** | 懸停＝摘要；左鍵開設定根 |
 | **Open Docs** | 開本文件入口 |
+
+**Sync Models** 讀取 `models/R2B.3dm`，重建 `R2B` 集合，並掛上底色為 `#F2F2F2FF` 的基本 Principled 材質。**Import Objects** 需選擇一份時戳 3dm。
 
 Work Folder 指到與 `.3dm` 同一層。不必再啟用獨立的 Import Rhinoceros 3D。Sync zip 在「文件\LoopFlow\Rhino to Blender Sync」；預設資料夾不見時，再跑正式指令會拷回來。用 **Add-ons → Install from Disk** 安裝（不要走 Extensions）；列表名稱 **Rhino to Blender Sync**。若先前誤裝成 import_3dm、改名失敗，或啟用時出現 `No module named 'foundation'`：完全關掉 Blender，刪掉 `extensions\user_default` 與 `scripts\addons` 裡的舊資料夾 `loopflow_r2b_sync`／`loopflow_r2b_sync@`／`loopflow_toolbox`，以及現在的 `r2b_sync`／`r2b_sync@`／`r2b_toolbox`，再只裝 zip。Portable 若在 Dropbox 上，安裝前先暫停同步。
 

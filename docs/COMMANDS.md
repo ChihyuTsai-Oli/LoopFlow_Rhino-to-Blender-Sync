@@ -137,13 +137,15 @@ Edit the template fixture and instances follow. For a one-off intensity or color
 
 | Button | What it does |
 |---|---|
-| **Sync Models** | Read `models/R2B.3dm`, rebuild `R2B`, assign basic Principled (base color `#F2F2F2FF`) |
+| **Sync Models** | Update model geometry and basic materials |
 | **Update Models** | Same geometry rebuild; **does not overwrite** existing materials of the same name |
-| **Import Objects** | Pick a stamped 3dm; no materials; accumulate |
+| **Import Objects** | Add selected objects to the scene without materials |
 | **Camera Auto On / Off / Push Once** | Read `live/camera.json` |
 | **Light Auto On / Off / Sync Lights** | Read `live/light.json` |
 | **Open / Health** | Hover = summary; left-click opens the config root |
 | **Open Docs** | This documentation entry |
+
+**Sync Models** reads `models/R2B.3dm`, rebuilds the `R2B` collection, and assigns a basic Principled material with base color `#F2F2F2FF`. **Import Objects** requires you to choose a stamped 3dm.
 
 Work Folder is the same folder as the `.3dm`. You do not need a separate Import Rhinoceros 3D add-on. The Sync zip is in `Documents\LoopFlow\Rhino to Blender Sync`. If that default folder is missing, the next formal command copies it back. Install with **Add-ons → Install from Disk** (not Extensions). The list name is **Rhino to Blender Sync**. If you previously installed import_3dm, hit a rename error, or saw `No module named 'foundation'`: quit Blender, delete old `loopflow_r2b_sync` / `loopflow_r2b_sync@` / `loopflow_toolbox` and current `r2b_sync` / `r2b_sync@` / `r2b_toolbox` under both `extensions\user_default` and `scripts\addons`, then install the zip only. If Portable Blender is on Dropbox, pause sync before installing.
 
