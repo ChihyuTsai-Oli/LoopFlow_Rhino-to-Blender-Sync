@@ -2,7 +2,7 @@
 
 Rhino sends models, cameras, and light positions one way to Blender. Each feature can be used separately. See the [homepage](../README.md) for installation and the [command guide](./COMMANDS.md) for controls.
 
-Save the Rhino .3dm, then point Blender''s **Work Folder** to the folder containing that file.
+Save the Rhino .3dm, then point Blender's **Work Folder** to the folder containing that file.
 
 | Goal | Rhino | Blender |
 |---|---|---|
@@ -12,4 +12,4 @@ Save the Rhino .3dm, then point Blender''s **Work Folder** to the folder contain
 | Place lights | `RBLight` or `RBLightPush` | Light Auto or Sync Lights |
 | View project information | `RBOpen` | Open / Health |
 
-The sync panel is on Blender''s **LoopFlow** tab in the 3D View. Box Projection is in the Shader Editor; the optional [R2B ToolBox](./TOOLBOX.md) is a separate add-on.
+The sync panel is on Blender's **LoopFlow** tab in the 3D View. Box Projection is in the Shader Editor; the optional [R2B ToolBox](./TOOLBOX.md) is a separate add-on.

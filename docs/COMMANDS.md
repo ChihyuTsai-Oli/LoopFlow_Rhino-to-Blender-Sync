@@ -2,7 +2,7 @@
 
 [Overview](./USER_GUIDE.md) · [Installation](../README.md)
 
-Save the Rhino .3dm and set Blender''s **Work Folder** to its folder. Rhino commands are also available from the LoopFlow R2B toolbar.
+Save the Rhino .3dm and set Blender's **Work Folder** to its folder. Rhino commands are also available from the LoopFlow R2B toolbar.
 
 ## Rhino
 
@@ -16,7 +16,7 @@ Save the Rhino .3dm and set Blender''s **Work Folder** to its folder. Rhino comm
 | `RBLight` | Turn continuous export of light positions on or off. |
 | `RBLightPush` | Export light positions once; right-click the light button. |
 
-Place Rhino light Points on child layers of `R2B_LT_Points`. Put lights in Blender''s `Lighting` collection and fixtures in `Lighting Fixtures`; object names should match the Rhino child-layer names.
+Place Rhino light Points on child layers of `R2B_LT_Points`. Put lights in Blender's `Lighting` collection and fixtures in `Lighting Fixtures`; object names should match the Rhino child-layer names.
 
 ## Blender sync panel
 
