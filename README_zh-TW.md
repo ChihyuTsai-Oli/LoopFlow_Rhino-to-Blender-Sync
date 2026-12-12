@@ -10,7 +10,7 @@ An open-source workflow automation tool developed by **蔡智聿 (Chihyu Tsai)**
 
 Rhino 端裝一份 `.yak`（內含 Blender Sync zip）。跑正式指令後，zip 會拷到「文件\LoopFlow\Rhino to Blender Sync」。
 
-設計理念與應用情境：[ATLAS 介紹](https://chihyu-tsai.com/loopflow/r2b/)。
+[在ATLAS參閱設計理念與應用情境](https://chihyu-tsai.com/loopflow/r2b/)。
 
 ## 主要功能
 

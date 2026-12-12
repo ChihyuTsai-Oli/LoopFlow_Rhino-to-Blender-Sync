@@ -10,7 +10,7 @@ Push Rhino models, cameras, and light points one way into Blender. You stay in c
 
 Rhino installs as a single `.yak`. A formal product command copies the Blender Sync zip to `Documents\LoopFlow\Rhino to Blender Sync`.
 
-For the concept and use cases, see the [ATLAS introduction](https://chihyu-tsai.com/loopflow/r2b/).
+[Explore the design concept and use cases on ATLAS](https://chihyu-tsai.com/loopflow/r2b/).
 
 ## Features
 
