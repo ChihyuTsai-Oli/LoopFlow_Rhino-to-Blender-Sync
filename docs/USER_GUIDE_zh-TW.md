@@ -16,4 +16,4 @@ Blender 的同步面板在 3D 視窗 **LoopFlow** 分頁。著色用的 Box Proj
 
 ---
 
-[使用說明入口](./README.md) · 使用總覽 · [指令說明](./COMMANDS_zh-TW.md) · [ToolBox](./TOOLBOX_zh-TW.md)
+[使用說明](./README.md) · 使用說明總覽 · [指令說明](./COMMANDS_zh-TW.md) · [R2B ToolBox](./TOOLBOX_zh-TW.md)

@@ -22,7 +22,7 @@ Rhino installs as a single `.yak`. A formal product command copies the Blender S
 
 Each channel is independent. You do not have to run them in a fixed order.
 
-Full command notes: [documentation](./docs/README.md).
+Full command notes: [Documentation](./docs/README.md).
 
 ## Quick start
 

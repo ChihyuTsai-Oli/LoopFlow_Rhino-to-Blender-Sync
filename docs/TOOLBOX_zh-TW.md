@@ -17,8 +17,6 @@
 | **Delete Objects From Group** | 刪除作用中的父物件，保留子物件。 |
 | **Material Isolator** | 為選取 Mesh 建立獨立材質，方便實例使用不同外觀。 |
 
-[R2B 同步說明](./README.md)
-
 ---
 
-[使用說明入口](./README.md) · [使用總覽](./USER_GUIDE_zh-TW.md) · [指令說明](./COMMANDS_zh-TW.md) · ToolBox
+[使用說明](./README.md) · [使用說明總覽](./USER_GUIDE_zh-TW.md) · [指令說明](./COMMANDS_zh-TW.md) · R2B ToolBox

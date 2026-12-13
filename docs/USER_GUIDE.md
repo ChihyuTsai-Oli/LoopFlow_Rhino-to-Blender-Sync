@@ -1,6 +1,6 @@
-# LoopFlow R2B overview
+# LoopFlow R2B Overview
 
-Rhino sends models, cameras, and light positions one way to Blender. Each feature can be used separately. See the [homepage](../README.md) for installation and the [command guide](./COMMANDS.md) for controls.
+Rhino sends models, cameras, and light positions one way to Blender. Each feature can be used separately. See the [homepage](../README.md) for installation and [Commands](./COMMANDS.md) for controls.
 
 Save the Rhino .3dm, then point Blender's **Work Folder** to the folder containing that file.
 
@@ -16,4 +16,4 @@ The sync panel is on Blender's **LoopFlow** tab in the 3D View. Box Projection i
 
 ---
 
-[Documentation index](./README.md) · Overview · [Commands](./COMMANDS.md) · [ToolBox](./TOOLBOX.md)
+[Documentation](./README.md) · Overview · [Commands](./COMMANDS.md) · [R2B ToolBox](./TOOLBOX.md)

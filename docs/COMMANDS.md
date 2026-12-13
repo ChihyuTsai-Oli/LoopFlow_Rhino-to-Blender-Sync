@@ -1,4 +1,4 @@
-# LoopFlow R2B commands
+# LoopFlow R2B Commands
 
 [Overview](./USER_GUIDE.md) · [Installation](../README.md)
 
@@ -33,4 +33,4 @@ Place Rhino light Points on child layers of `R2B_LT_Points`. Put lights in Blend
 
 ---
 
-[Documentation index](./README.md) · [Overview](./USER_GUIDE.md) · Commands · [ToolBox](./TOOLBOX.md)
+[Documentation](./README.md) · [Overview](./USER_GUIDE.md) · Commands · [R2B ToolBox](./TOOLBOX.md)

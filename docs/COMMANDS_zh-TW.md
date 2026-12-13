@@ -1,6 +1,6 @@
 # LoopFlow R2B 指令說明
 
-[使用總覽](./USER_GUIDE_zh-TW.md) · [安裝](../README_zh-TW.md)
+[使用說明總覽](./USER_GUIDE_zh-TW.md) · [安裝](../README_zh-TW.md)
 
 先儲存 Rhino 的 .3dm，並在 Blender 將 **Work Folder** 設為該檔所在資料夾。Rhino 指令也可由 LoopFlow R2B 工具列執行。
 
@@ -33,4 +33,4 @@ Shader Editor 的 **Box Projection** 可載入 PBR 貼圖並使用方盒投影�
 
 ---
 
-[使用說明入口](./README.md) · [使用總覽](./USER_GUIDE_zh-TW.md) · 指令說明 · [ToolBox](./TOOLBOX_zh-TW.md)
+[使用說明](./README.md) · [使用說明總覽](./USER_GUIDE_zh-TW.md) · 指令說明 · [R2B ToolBox](./TOOLBOX_zh-TW.md)

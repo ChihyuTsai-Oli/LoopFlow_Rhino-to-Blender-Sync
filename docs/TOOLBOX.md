@@ -17,8 +17,6 @@ An optional Blender add-on installed separately from R2B Sync. Download `r2b_too
 | **Delete Objects From Group** | Delete the active parent while keeping its children. |
 | **Material Isolator** | Give selected Meshes separate materials so instances can look different. |
 
-[R2B Sync documentation](./README.md)
-
 ---
 
-[Documentation index](./README.md) · [Overview](./USER_GUIDE.md) · [Commands](./COMMANDS.md) · ToolBox
+[Documentation](./README.md) · [Overview](./USER_GUIDE.md) · [Commands](./COMMANDS.md) · R2B ToolBox
