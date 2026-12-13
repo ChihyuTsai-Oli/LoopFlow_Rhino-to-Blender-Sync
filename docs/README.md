@@ -4,12 +4,12 @@
 
 This page is the **documentation entry** opened from Rhino `RBOpen` and Blender **Open Docs**. It is not the project homepage. For the product overview and installation, see the [project homepage](../README.md).
 
-| Document |
-|---|
-| [Overview](./USER_GUIDE.md) |
-| [Commands](./COMMANDS.md) |
-| [R2B ToolBox](./TOOLBOX.md) |
-| [Tutorials](https://www.youtube.com/playlist?list=PLiJmu8T_uzJJTnDl6HLSOFZ3DimkI9bV8) |
+| Document | Summary |
+|---|---|
+| [Overview](./USER_GUIDE.md) | How Rhino and Blender work together |
+| [Commands](./COMMANDS.md) | Rhino commands and Blender panel functions |
+| [R2B ToolBox](./TOOLBOX.md) | Optional Blender tools for export, naming, and grouping |
+| [Tutorials](https://www.youtube.com/playlist?list=PLiJmu8T_uzJJTnDl6HLSOFZ3DimkI9bV8) | Workflow videos |
 
 ---
 
@@ -19,12 +19,12 @@ This page is the **documentation entry** opened from Rhino `RBOpen` and Blender 
 
 此頁是 Rhino 指令 `RBOpen` 與 Blender **Open Docs** 開啟的**文件入口**，不是專案首頁。產品介紹與安裝見 [專案主頁](../README_zh-TW.md)。
 
-| 文件 |
-|---|
-| [使用說明總覽](./USER_GUIDE_zh-TW.md) |
-| [指令說明](./COMMANDS_zh-TW.md) |
-| [R2B ToolBox](./TOOLBOX_zh-TW.md) |
-| [教學影片](https://www.youtube.com/playlist?list=PLiJmu8T_uzJJTnDl6HLSOFZ3DimkI9bV8) |
+| 文件 | 簡要說明 |
+|---|---|
+| [使用說明總覽](./USER_GUIDE_zh-TW.md) | Rhino 與 Blender 的配合流程 |
+| [指令說明](./COMMANDS_zh-TW.md) | Rhino 指令與 Blender 面板功能 |
+| [R2B ToolBox](./TOOLBOX_zh-TW.md) | 選配的 Blender 匯出、命名與群組工具 |
+| [教學影片](https://www.youtube.com/playlist?list=PLiJmu8T_uzJJTnDl6HLSOFZ3DimkI9bV8) | 工作流程影片 |
 
 ---
 
