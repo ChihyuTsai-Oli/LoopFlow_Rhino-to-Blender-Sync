@@ -30,3 +30,7 @@
 | **Open / Health** | 查看同步狀態與專案資料夾。 |
 
 Shader Editor 的 **Box Projection** 可載入 PBR 貼圖並使用方盒投影，不必先製作 UV。
+
+---
+
+[使用說明入口](./README.md) · [使用總覽](./USER_GUIDE_zh-TW.md) · 指令說明 · [ToolBox](./TOOLBOX_zh-TW.md)

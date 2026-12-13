@@ -30,3 +30,7 @@ Place Rhino light Points on child layers of `R2B_LT_Points`. Put lights in Blend
 | **Open / Health** | View sync status and the project folder. |
 
 **Box Projection** in the Shader Editor loads PBR textures with box mapping, without first creating UVs.
+
+---
+
+[Documentation index](./README.md) · [Overview](./USER_GUIDE.md) · Commands · [ToolBox](./TOOLBOX.md)

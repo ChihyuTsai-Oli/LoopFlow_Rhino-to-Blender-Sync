@@ -18,3 +18,7 @@ An optional Blender add-on installed separately from R2B Sync. Download `r2b_too
 | **Material Isolator** | Give selected Meshes separate materials so instances can look different. |
 
 [R2B Sync documentation](./README.md)
+
+---
+
+[Documentation index](./README.md) · [Overview](./USER_GUIDE.md) · [Commands](./COMMANDS.md) · ToolBox
