@@ -33,4 +33,4 @@ Shader Editor 的 **Box Projection** 可載入 PBR 貼圖並使用方盒投影�
 
 ---
 
-[使用說明](./README.md) · [使用說明總覽](./USER_GUIDE_zh-TW.md) · 指令說明 · [R2B ToolBox](./TOOLBOX_zh-TW.md)
+[LoopFlow R2B 導覽](./README.md) · [使用說明總覽](./USER_GUIDE_zh-TW.md) · 指令說明 · [R2B ToolBox](./TOOLBOX_zh-TW.md)

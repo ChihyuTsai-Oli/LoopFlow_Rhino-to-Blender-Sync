@@ -16,4 +16,4 @@ The sync panel is on Blender's **LoopFlow** tab in the 3D View. Box Projection i
 
 ---
 
-[Documentation](./README.md) · Overview · [Commands](./COMMANDS.md) · [R2B ToolBox](./TOOLBOX.md)
+[LoopFlow R2B Navigation](./README.md) · Overview · [Commands](./COMMANDS.md) · [R2B ToolBox](./TOOLBOX.md)

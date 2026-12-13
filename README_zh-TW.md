@@ -22,7 +22,7 @@ Rhino 端裝一份 `.yak`（內含 Blender Sync zip）。跑正式指令後，zi
 
 各通道彼此獨立，不必照固定順序一次做完。
 
-完整步驟與按鈕說明見 [使用說明](./docs/README.md)。
+完整步驟與按鈕說明見 [LoopFlow R2B 導覽](./docs/README.md)。
 
 ## 快速開始
 

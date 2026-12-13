@@ -33,4 +33,4 @@ Place Rhino light Points on child layers of `R2B_LT_Points`. Put lights in Blend
 
 ---
 
-[Documentation](./README.md) · [Overview](./USER_GUIDE.md) · Commands · [R2B ToolBox](./TOOLBOX.md)
+[LoopFlow R2B Navigation](./README.md) · [Overview](./USER_GUIDE.md) · Commands · [R2B ToolBox](./TOOLBOX.md)

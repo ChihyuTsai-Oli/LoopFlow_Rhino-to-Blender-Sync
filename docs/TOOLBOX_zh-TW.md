@@ -19,4 +19,4 @@
 
 ---
 
-[使用說明](./README.md) · [使用說明總覽](./USER_GUIDE_zh-TW.md) · [指令說明](./COMMANDS_zh-TW.md) · R2B ToolBox
+[LoopFlow R2B 導覽](./README.md) · [使用說明總覽](./USER_GUIDE_zh-TW.md) · [指令說明](./COMMANDS_zh-TW.md) · R2B ToolBox

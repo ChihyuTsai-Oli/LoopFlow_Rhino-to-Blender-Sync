@@ -19,4 +19,4 @@ An optional Blender add-on installed separately from R2B Sync. Download `r2b_too
 
 ---
 
-[Documentation](./README.md) · [Overview](./USER_GUIDE.md) · [Commands](./COMMANDS.md) · R2B ToolBox
+[LoopFlow R2B Navigation](./README.md) · [Overview](./USER_GUIDE.md) · [Commands](./COMMANDS.md) · R2B ToolBox
