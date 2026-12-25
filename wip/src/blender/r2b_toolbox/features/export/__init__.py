@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Export Tools：頂層 Collection 批次／勾選匯出 USDZ。"""
+"""Export：頂層 Collection 勾選匯出 USDZ。分物件（移到原點）與場景（保留原位）。"""
 from __future__ import annotations
 
 import os
@@ -10,26 +10,9 @@ from mathutils import Vector
 from ...constants import PARENT_PANEL_ID
 
 PROP_EXPORT_SELECTED = "loopflow_toolbox_export_selected"
+PROP_EXPORT_SCENE_SELECTED = "loopflow_toolbox_export_scene_selected"
 
-
-def set_collection_visible(col, visible):
-    col.hide_viewport = not visible
-    col.hide_render = not visible
-    for child in col.children:
-        set_collection_visible(child, visible)
-
-
-def save_visibility(col, states):
-    states[col.name] = (col.hide_viewport, col.hide_render)
-    for child in col.children:
-        save_visibility(child, states)
-
-
-def restore_visibility(col, states):
-    if col.name in states:
-        col.hide_viewport, col.hide_render = states[col.name]
-    for child in col.children:
-        restore_visibility(child, states)
+_GEO_TYPES = {"MESH", "CURVE", "SURFACE", "META", "FONT"}
 
 
 def get_all_objects_in_collection(col):
@@ -55,87 +38,256 @@ def restore_roots_from_history(objs, history):
             root.matrix_world.translation = history[root.name]
 
 
-def run_collection_export(context, target_col, output_dir):
-    master = context.scene.collection
-    top_collections = list(master.children)
+def _walk_collections(col):
+    yield col
+    for child in col.children:
+        yield from _walk_collections(child)
 
-    for col in top_collections:
-        set_collection_visible(col, False)
-    set_collection_visible(target_col, True)
 
+def _find_layer_collection(layer_col, collection):
+    if layer_col.collection == collection:
+        return layer_col
+    for child in layer_col.children:
+        found = _find_layer_collection(child, collection)
+        if found is not None:
+            return found
+    return None
+
+
+def _capture_target_visibility(context, target_col):
+    """記下目標樹的視埠顯示，供 VIEWPORT 匯出暫時打開後還原。"""
+    root = context.view_layer.layer_collection
+    records = []
+    for col in _walk_collections(target_col):
+        layer = _find_layer_collection(root, col)
+        records.append(
+            {
+                "collection": col,
+                "hide_viewport": col.hide_viewport,
+                "layer": layer,
+                "eye": None if layer is None else layer.hide_viewport,
+            }
+        )
+    return records
+
+
+def _reveal_target(records):
+    for item in records:
+        item["collection"].hide_viewport = False
+        layer = item["layer"]
+        if layer is not None:
+            layer.hide_viewport = False
+
+
+def _restore_target(records):
+    for item in records:
+        item["collection"].hide_viewport = item["hide_viewport"]
+        layer = item["layer"]
+        if layer is not None and item["eye"] is not None:
+            layer.hide_viewport = item["eye"]
+
+
+def _ascii_usd_piece(text):
+    """只留英文、數字與底線。中文、空白、`.` 與連字號改成 `_`，不刪底線。"""
+    out = []
+    for ch in str(text):
+        if ("0" <= ch <= "9") or ("A" <= ch <= "Z") or ("a" <= ch <= "z") or ch == "_":
+            out.append(ch)
+        else:
+            out.append("_")
+    return "".join(out)
+
+
+def usd_safe_name(name, fallback="unnamed"):
+    """對齊 R2O `usd_xform_name`：數字開頭前面加 `_`。"""
+    token = _ascii_usd_piece(name)
+    if not token:
+        token = fallback
+    if token[0].isdigit():
+        token = "_" + token
+    return token
+
+
+def _unique_name(desired, used):
+    name = desired
+    suffix = 2
+    while name in used:
+        name = "{}_{}".format(desired, suffix)
+        suffix += 1
+    used.add(name)
+    return name
+
+
+def _id_pool(block):
+    id_type = getattr(block, "id_type", "")
+    pools = {
+        "COLLECTION": bpy.data.collections,
+        "OBJECT": bpy.data.objects,
+        "MATERIAL": bpy.data.materials,
+        "MESH": bpy.data.meshes,
+        "CURVE": bpy.data.curves,
+        "SURFACE": bpy.data.curves,
+        "META": bpy.data.metaballs,
+        "FONT": bpy.data.fonts,
+        "LATTICE": bpy.data.lattices,
+        "CAMERA": bpy.data.cameras,
+        "LIGHT": bpy.data.lights,
+    }
+    return pools.get(id_type)
+
+
+def _collect_export_ids(target_col):
+    collections = list(_walk_collections(target_col))
+    objects = get_all_objects_in_collection(target_col)
+    datas = []
+    materials = []
+    seen_data = set()
+    seen_mat = set()
+    for obj in objects:
+        data = getattr(obj, "data", None)
+        if data is not None and data not in seen_data:
+            seen_data.add(data)
+            datas.append(data)
+        for slot in getattr(obj, "material_slots", []):
+            mat = slot.material
+            if mat is not None and mat not in seen_mat:
+                seen_mat.add(mat)
+                materials.append(mat)
+    return collections, objects, datas, materials
+
+
+def _plan_renames(blocks):
+    """依資料塊種類規劃暫名。回傳 [(block, original, temp, final), ...]。"""
+    grouped = {}
+    for block in blocks:
+        grouped.setdefault(block.id_type, []).append(block)
+
+    planned = []
+    serial = 0
+    for _id_type, group in grouped.items():
+        pool = _id_pool(group[0])
+        used = {item.name for item in pool} if pool is not None else {item.name for item in group}
+        for block in group:
+            used.discard(block.name)
+        for block in group:
+            original = block.name
+            desired = usd_safe_name(original)
+            final = _unique_name(desired, used)
+            serial += 1
+            planned.append((block, original, "__LFEXP_{0}".format(serial), final))
+    return planned
+
+
+def _apply_export_names(target_col):
+    collections, objects, datas, materials = _collect_export_ids(target_col)
+    planned = _plan_renames(collections + objects + datas + materials)
+    try:
+        for block, _original, temp, _final in planned:
+            block.name = temp
+        for block, _original, _temp, final in planned:
+            block.name = final
+    except Exception:
+        _restore_export_names(planned)
+        raise
+    return planned
+
+
+def _restore_export_names(planned):
+    if not planned:
+        return
+    for index, (block, _original, _temp, _final) in enumerate(planned, start=1):
+        block.name = "__LFEXP_RESTORE_{0}".format(index)
+    for block, original, _temp, _final in planned:
+        block.name = original
+
+
+def run_collection_export(context, target_col, output_dir, move_to_origin=True):
+    """匯出單一頂層 Collection。不改其他集合的顯示。回傳 (成功, 路徑或原因)。"""
     all_objs = get_all_objects_in_collection(target_col)
-    geo_objs = [o for o in all_objs if o.type in {"MESH", "CURVE", "SURFACE", "META", "FONT"}]
-
+    geo_objs = [obj for obj in all_objs if obj.type in _GEO_TYPES]
     if not geo_objs:
         return False, "Empty"
 
-    context.view_layer.update()
-    pos_history = move_roots_to_origin_and_record(all_objs)
-    context.view_layer.update()
-
-    safe_name = "".join(c if c.isalnum() or c in "._- " else "_" for c in target_col.name)
+    original_col_name = target_col.name
+    safe_name = usd_safe_name(original_col_name, fallback="collection")
     filepath = os.path.join(output_dir, "{0}.usdz".format(safe_name))
-
-    bpy.ops.wm.usd_export(
-        filepath=filepath,
-        collection=target_col.name,
-        export_animation=False,
-        export_uvmaps=True,
-        export_normals=True,
-        export_materials=True,
-        use_instancing=True,
-        evaluation_mode="VIEWPORT",
-    )
-
-    restore_roots_from_history(all_objs, pos_history)
-    context.view_layer.update()
+    visibility = _capture_target_visibility(context, target_col)
+    pos_history = {}
+    name_plan = []
+    try:
+        # VIEWPORT 會略過視埠中隱藏的物件，只暫時打開目標樹。
+        _reveal_target(visibility)
+        context.view_layer.update()
+        if move_to_origin:
+            pos_history = move_roots_to_origin_and_record(all_objs)
+            context.view_layer.update()
+        name_plan = _apply_export_names(target_col)
+        bpy.ops.wm.usd_export(
+            filepath=filepath,
+            collection=target_col.name,
+            export_animation=False,
+            export_uvmaps=True,
+            export_normals=True,
+            export_materials=True,
+            use_instancing=True,
+            evaluation_mode="VIEWPORT",
+        )
+    except Exception as exc:
+        return False, str(exc)
+    finally:
+        _restore_export_names(name_plan)
+        restore_roots_from_history(all_objs, pos_history)
+        _restore_target(visibility)
+        context.view_layer.update()
     return True, filepath
 
 
-class LOOPFLOW_TOOLBOX_OT_export_all_usd(bpy.types.Operator):
-    bl_idname = "loopflow_toolbox.export_all_usd"
-    bl_label = "Export All to USD"
-    bl_description = "Export all top-level Collections in the scene"
-    bl_options = {"REGISTER"}
+def _selected_collections(context, prop_name):
+    master = context.scene.collection
+    return [col for col in master.children if getattr(col, prop_name)]
 
-    directory: bpy.props.StringProperty(subtype="DIR_PATH")
 
-    def invoke(self, context, _event):
-        context.window_manager.fileselect_add(self)
-        return {"RUNNING_MODAL"}
+def _run_exports(operator, context, collections, output_dir, move_to_origin):
+    count = 0
+    errors = []
+    for col in collections:
+        success, info = run_collection_export(
+            context, col, output_dir, move_to_origin=move_to_origin
+        )
+        if success:
+            count += 1
+        elif info != "Empty":
+            errors.append("{0}: {1}".format(col.name, info))
+    if errors:
+        operator.report({"ERROR"}, "USD export failed: {0}".format("; ".join(errors)))
+        return {"CANCELLED"}
+    return count
 
-    def execute(self, context):
-        output_dir = bpy.path.abspath(self.directory)
-        os.makedirs(output_dir, exist_ok=True)
-        master = context.scene.collection
-        top_collections = list(master.children)
 
-        states = {}
-        save_visibility(master, states)
-
-        count = 0
-        for col in top_collections:
-            success, _info = run_collection_export(context, col, output_dir)
-            if success:
-                count += 1
-
-        restore_visibility(master, states)
-        self.report({"INFO"}, "Full-scene batch export complete: {0} file(s)".format(count))
-        return {"FINISHED"}
+def _draw_collection_export(layout, context, prop_name, select_op, export_op, export_label):
+    master = context.scene.collection
+    box = layout.box()
+    for col in master.children:
+        box.prop(col, prop_name, text=col.name)
+    if master.children:
+        row = box.row(align=True)
+        row.operator(select_op, text="All").action = "SELECT"
+        row.operator(select_op, text="None").action = "DESELECT"
+    col_btn = box.column()
+    col_btn.scale_y = 1.3
+    col_btn.operator(export_op, text=export_label, icon="EXPORT")
 
 
 class LOOPFLOW_TOOLBOX_OT_export_selected_usd(bpy.types.Operator):
     bl_idname = "loopflow_toolbox.export_selected_usd"
     bl_label = "Export Selected to USD"
-    bl_description = "Export only the checked Collections above"
-    bl_options = {"REGISTER"}
+    bl_description = "Export checked Collections as objects at the world origin"
+    bl_options = {"REGISTER", "UNDO"}
 
     directory: bpy.props.StringProperty(subtype="DIR_PATH")
 
     def invoke(self, context, _event):
-        master = context.scene.collection
-        selected_cols = [c for c in master.children if getattr(c, PROP_EXPORT_SELECTED)]
-        if not selected_cols:
+        if not _selected_collections(context, PROP_EXPORT_SELECTED):
             self.report({"ERROR"}, "Please check at least one Collection!")
             return {"CANCELLED"}
         context.window_manager.fileselect_add(self)
@@ -144,20 +296,37 @@ class LOOPFLOW_TOOLBOX_OT_export_selected_usd(bpy.types.Operator):
     def execute(self, context):
         output_dir = bpy.path.abspath(self.directory)
         os.makedirs(output_dir, exist_ok=True)
-        master = context.scene.collection
-        selected_cols = [c for c in master.children if getattr(c, PROP_EXPORT_SELECTED)]
+        selected_cols = _selected_collections(context, PROP_EXPORT_SELECTED)
+        outcome = _run_exports(self, context, selected_cols, output_dir, move_to_origin=True)
+        if outcome == {"CANCELLED"}:
+            return {"CANCELLED"}
+        self.report({"INFO"}, "Object export complete: {0} file(s)".format(outcome))
+        return {"FINISHED"}
 
-        states = {}
-        save_visibility(master, states)
 
-        count = 0
-        for target_col in selected_cols:
-            success, _info = run_collection_export(context, target_col, output_dir)
-            if success:
-                count += 1
+class LOOPFLOW_TOOLBOX_OT_export_selected_scene_usd(bpy.types.Operator):
+    bl_idname = "loopflow_toolbox.export_selected_scene_usd"
+    bl_label = "Export Selected to USD"
+    bl_description = "Export checked Collections as a scene, keeping original locations"
+    bl_options = {"REGISTER", "UNDO"}
 
-        restore_visibility(master, states)
-        self.report({"INFO"}, "Selective export complete: {0} file(s)".format(count))
+    directory: bpy.props.StringProperty(subtype="DIR_PATH")
+
+    def invoke(self, context, _event):
+        if not _selected_collections(context, PROP_EXPORT_SCENE_SELECTED):
+            self.report({"ERROR"}, "Please check at least one Collection!")
+            return {"CANCELLED"}
+        context.window_manager.fileselect_add(self)
+        return {"RUNNING_MODAL"}
+
+    def execute(self, context):
+        output_dir = bpy.path.abspath(self.directory)
+        os.makedirs(output_dir, exist_ok=True)
+        selected_cols = _selected_collections(context, PROP_EXPORT_SCENE_SELECTED)
+        outcome = _run_exports(self, context, selected_cols, output_dir, move_to_origin=False)
+        if outcome == {"CANCELLED"}:
+            return {"CANCELLED"}
+        self.report({"INFO"}, "Scene export complete: {0} file(s)".format(outcome))
         return {"FINISHED"}
 
 
@@ -172,15 +341,31 @@ class LOOPFLOW_TOOLBOX_OT_select_all_cols(bpy.types.Operator):
     )
 
     def execute(self, context):
-        master = context.scene.collection
         state = self.action == "SELECT"
-        for col in master.children:
+        for col in context.scene.collection.children:
             setattr(col, PROP_EXPORT_SELECTED, state)
         return {"FINISHED"}
 
 
+class LOOPFLOW_TOOLBOX_OT_select_all_scene_cols(bpy.types.Operator):
+    bl_idname = "loopflow_toolbox.select_all_scene_cols"
+    bl_label = "Select / Deselect All"
+    bl_description = "Select or deselect all Collections"
+    bl_options = {"REGISTER", "UNDO"}
+
+    action: bpy.props.EnumProperty(
+        items=[("SELECT", "Select All", ""), ("DESELECT", "Deselect All", "")]
+    )
+
+    def execute(self, context):
+        state = self.action == "SELECT"
+        for col in context.scene.collection.children:
+            setattr(col, PROP_EXPORT_SCENE_SELECTED, state)
+        return {"FINISHED"}
+
+
 class LOOPFLOW_TOOLBOX_PT_export(bpy.types.Panel):
-    bl_label = "Export Tools"
+    bl_label = "Export as Objects"
     bl_idname = "LOOPFLOW_TOOLBOX_PT_export"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
@@ -188,40 +373,42 @@ class LOOPFLOW_TOOLBOX_PT_export(bpy.types.Panel):
     bl_parent_id = PARENT_PANEL_ID
 
     def draw(self, context):
-        layout = self.layout
-        master = context.scene.collection
-
-        layout.label(text="Batch Process:", icon="FILE_PARENT")
-        box_all = layout.box()
-        box_all.operator("loopflow_toolbox.export_all_usd", text="Export All to USD", icon="EXPORT")
-
-        layout.separator()
-
-        layout.label(text="Selective Export:", icon="RESTRICT_SELECT_OFF")
-        box_single = layout.box()
-
-        for col in master.children:
-            box_single.prop(col, PROP_EXPORT_SELECTED, text=col.name)
-
-        if master.children:
-            row = box_single.row(align=True)
-            row.operator("loopflow_toolbox.select_all_cols", text="All").action = "SELECT"
-            row.operator("loopflow_toolbox.select_all_cols", text="None").action = "DESELECT"
-
-        col_btn = box_single.column()
-        col_btn.scale_y = 1.3
-        col_btn.operator(
+        _draw_collection_export(
+            self.layout,
+            context,
+            PROP_EXPORT_SELECTED,
+            "loopflow_toolbox.select_all_cols",
             "loopflow_toolbox.export_selected_usd",
-            text="Export Selected to USD",
-            icon="EXPORT",
+            "Export Selected to USD",
+        )
+
+
+class LOOPFLOW_TOOLBOX_PT_export_scene(bpy.types.Panel):
+    bl_label = "Export as Scene"
+    bl_idname = "LOOPFLOW_TOOLBOX_PT_export_scene"
+    bl_space_type = "VIEW_3D"
+    bl_region_type = "UI"
+    bl_category = "LoopFlow"
+    bl_parent_id = PARENT_PANEL_ID
+
+    def draw(self, context):
+        _draw_collection_export(
+            self.layout,
+            context,
+            PROP_EXPORT_SCENE_SELECTED,
+            "loopflow_toolbox.select_all_scene_cols",
+            "loopflow_toolbox.export_selected_scene_usd",
+            "Export Selected to USD",
         )
 
 
 _CLASSES = (
-    LOOPFLOW_TOOLBOX_OT_export_all_usd,
     LOOPFLOW_TOOLBOX_OT_export_selected_usd,
+    LOOPFLOW_TOOLBOX_OT_export_selected_scene_usd,
     LOOPFLOW_TOOLBOX_OT_select_all_cols,
+    LOOPFLOW_TOOLBOX_OT_select_all_scene_cols,
     LOOPFLOW_TOOLBOX_PT_export,
+    LOOPFLOW_TOOLBOX_PT_export_scene,
 )
 
 
@@ -233,7 +420,16 @@ def register():
         PROP_EXPORT_SELECTED,
         bpy.props.BoolProperty(
             name="Export",
-            description="Check to include in selective batch export",
+            description="Check to include in object export",
+            default=False,
+        ),
+    )
+    setattr(
+        bpy.types.Collection,
+        PROP_EXPORT_SCENE_SELECTED,
+        bpy.props.BoolProperty(
+            name="Export Scene",
+            description="Check to include in scene export",
             default=False,
         ),
     )
@@ -244,3 +440,5 @@ def unregister():
         bpy.utils.unregister_class(cls)
     if hasattr(bpy.types.Collection, PROP_EXPORT_SELECTED):
         delattr(bpy.types.Collection, PROP_EXPORT_SELECTED)
+    if hasattr(bpy.types.Collection, PROP_EXPORT_SCENE_SELECTED):
+        delattr(bpy.types.Collection, PROP_EXPORT_SCENE_SELECTED)

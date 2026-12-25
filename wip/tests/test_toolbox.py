@@ -16,9 +16,10 @@ YAK_BUILD = WIP / "packaging" / "g02-spike" / "build.ps1"
 
 EXPECTED_FEATURES = ("export", "rename", "selection")
 EXPECTED_OPS = (
-    "loopflow_toolbox.export_all_usd",
     "loopflow_toolbox.export_selected_usd",
+    "loopflow_toolbox.export_selected_scene_usd",
     "loopflow_toolbox.select_all_cols",
+    "loopflow_toolbox.select_all_scene_cols",
     "loopflow_toolbox.rename_collections",
     "loopflow_toolbox.rename_objects_by_collections",
     "loopflow_toolbox.rename_objects",
@@ -66,7 +67,7 @@ class ToolboxAddonTests(unittest.TestCase):
         self.assertEqual(bl_info["name"], "R2B ToolBox")
         self.assertEqual(bl_info["author"], "Chihyu Tsai")
         self.assertEqual(bl_info["blender"], (5, 2, 1))
-        self.assertEqual(bl_info["version"], (1, 1, 1))
+        self.assertEqual(bl_info["version"], (1, 2, 0))
         self.assertIn("ToolBox", bl_info["location"])
 
     def test_parent_panel_and_operator_prefix(self):
@@ -82,15 +83,43 @@ class ToolboxAddonTests(unittest.TestCase):
         self.assertNotIn("lighthouse.", blob)
         self.assertNotIn("r2b_export_selected", blob)
         self.assertIn("loopflow_toolbox_export_selected", blob)
+        self.assertIn("loopflow_toolbox_export_scene_selected", blob)
         for op in EXPECTED_OPS:
             self.assertIn('bl_idname = "{0}"'.format(op), blob)
+        self.assertNotIn("loopflow_toolbox.export_all_usd", blob)
         self.assertNotIn("r2b_sync", blob)
         self.assertNotIn("from foundation", blob)
         self.assertNotIn("import_3dm", blob)
         self.assertNotIn("visible_objects_only", blob)
         self.assertIn("collection=target_col.name", blob)
         self.assertIn('evaluation_mode="VIEWPORT"', blob)
+        export_py = (ADDON / "features" / "export" / "__init__.py").read_text(encoding="utf-8")
+        self.assertNotIn("set_collection_visible", export_py)
+        self.assertNotIn("hide_render", export_py)
+        self.assertIn("finally:", export_py)
+        self.assertIn('"UNDO"', export_py)
+        self.assertIn('bl_label = "Export as Objects"', export_py)
+        self.assertIn('bl_label = "Export as Scene"', export_py)
+        self.assertIn("move_to_origin=True", export_py)
+        self.assertIn("move_to_origin=False", export_py)
+        self.assertNotIn("Export All to USD", export_py)
+        self.assertIn("def _ascii_usd_piece", export_py)
+        self.assertIn("def usd_safe_name", export_py)
+        self.assertIn("_restore_export_names", export_py)
+        self.assertIn("__LFEXP_", export_py)
         self.assertFalse((ADDON / "blender_manifest.toml").is_file())
+
+    def test_usd_safe_name_matches_r2o_rules(self):
+        export_py = (ADDON / "features" / "export" / "__init__.py").read_text(encoding="utf-8")
+        start = export_py.index("def _ascii_usd_piece")
+        end = export_py.index("def _unique_name")
+        ns = {}
+        exec(export_py[start:end], ns)
+        self.assertEqual(ns["usd_safe_name"]("Sphere3中文"), "Sphere3__")
+        self.assertEqual(ns["usd_safe_name"]("2"), "_2")
+        self.assertEqual(ns["usd_safe_name"]("Shader Ball"), "Shader_Ball")
+        self.assertEqual(ns["usd_safe_name"]("Cube"), "Cube")
+        self.assertEqual(ns["usd_safe_name"](""), "unnamed")
 
     def test_addon_compiles(self):
         self.assertTrue(compileall.compile_dir(str(ADDON), quiet=1))
@@ -103,7 +132,7 @@ class ToolboxAddonTests(unittest.TestCase):
 
     def test_pack_and_link_scripts(self):
         pack = (WIP / "tools" / "pack_toolbox.ps1").read_text(encoding="utf-8")
-        self.assertIn("r2b_toolbox-1.1.1.zip", pack)
+        self.assertIn("r2b_toolbox-1.2.0.zip", pack)
         self.assertIn("Install from Disk", pack)
         self.assertNotIn("yak.exe", pack)
         self.assertNotIn("templates", pack)
