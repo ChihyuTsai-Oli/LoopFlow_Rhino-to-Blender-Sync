@@ -2,9 +2,21 @@
 
 ## [toolbox-1.2.0] - 2026-12-26
 
-ToolBox 匯出不再把其他 Collection 關到無法重開。Export 分成 Export as Objects（物件放到世界原點）與 Export as Scene（保留原位置）；已取消 Export All。檔名與 USD 內名稱只留英文、數字與底線，方便匯入 Octane。Octane 材質線跟材質名稱走；同一路徑再匯出前請先關閉已開啟的 USDZ。這不改變 R2B `v3.1.3`。不要覆寫 `toolbox-1.1.1`，也不要把這個 tag 設成 repository latest。
+這次更新修正匯出後 Collection 無法重新顯示的問題。
 
-ToolBox export no longer leaves other Collections unable to reopen. Export is split into Export as Objects (moved to the world origin) and Export as Scene (original locations). Export All is removed. File and USD names keep only letters, digits, and underscores for Octane import. Octane material connections follow material names; close an open USDZ before exporting to the same path. This does not change R2B `v3.1.3`. Do not overwrite `toolbox-1.1.1`, and do not mark this tag as the repository latest.
+匯出改成兩種：Export as Objects 會把物件放到世界原點；Export as Scene 會保留原本位置。可勾選多個 Collection，每個各出一份 USDZ。已取消 Export All。
+
+若要把 USDZ 匯入 Octane：已接好的材質跟材質名稱走。只改物件名稱再匯出，接線不會斷；改了材質名稱，就要重新接線。若 Octane 正開著同一份 USDZ，請先關閉該檔再匯出，然後重新載入。
+
+下載 `r2b_toolbox-1.2.0.zip`，在 Blender 以 Install from Disk 安裝。
+
+This update fixes Collections that could not be shown again after export.
+
+Export now has two modes: Export as Objects moves objects to the world origin, and Export as Scene keeps the original locations. You can check more than one Collection; each one writes its own USDZ. Export All is removed.
+
+If you import the USDZ into Octane, material connections follow material names. Renaming an object and exporting again does not break those connections. Renaming a material does, and you need to reconnect. If Octane already has that USDZ open, close the file first, then export and load it again.
+
+Download `r2b_toolbox-1.2.0.zip` and install it in Blender with Install from Disk.
 
 ## [3.1.3] - 2026-11-30
 
