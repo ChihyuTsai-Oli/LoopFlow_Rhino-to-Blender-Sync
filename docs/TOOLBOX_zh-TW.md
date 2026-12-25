@@ -6,8 +6,8 @@
 
 | 工具 | 用途 |
 |---|---|
-| **Export as Objects** | 勾選的頂層 Collection 各匯出一份 USDZ，物件會放到世界原點。檔名與 USD 內名稱會改成英文、數字與底線，方便匯入 Octane。 |
-| **Export as Scene** | 勾選的頂層 Collection 各匯出一份 USDZ，物件留在原本位置。檔名與 USD 內名稱同樣改成英文、數字與底線。 |
+| **Export as Objects** | 勾選的頂層 Collection 各匯出一份 USDZ，物件會放到世界原點。 |
+| **Export as Scene** | 勾選的頂層 Collection 各匯出一份 USDZ，物件留在原本位置。 |
 | **Rename Collections** | 批次命名選取的 Collection。 |
 | **Rename Objects by Collections** | 依 Collection 名稱命名其物件。 |
 | **Rename Objects** | 依平面位置替選取物件編號。 |
@@ -18,9 +18,9 @@
 | **Delete Objects From Group** | 刪除作用中的父物件，保留子物件。 |
 | **Material Isolator** | 為選取 Mesh 建立獨立材質，方便實例使用不同外觀。 |
 
-匯入 Octane 後，已接好的材質線跟材質名稱走。只改 Blender 物件名稱再匯出，不會拆掉這些接線。改了材質名稱，就要在 Octane 重接。Octane 看到的是改寫後的名稱，例如 `25中文` 會變成 `_25__`。
+匯入 Octane 後，已接好的材質線跟材質名稱走。只改 Blender 物件名稱再匯出，不會拆掉這些接線。改了材質名稱，就要在 Octane 重接。
 
-若 Octane 正開著同一路徑的 USDZ，請先在 Octane 關閉該檔，再從 Blender 匯出，然後重新載入。否則 Windows 會鎖住檔案，匯出會失敗。
+若 Octane 正開著同一路徑的 USDZ，請先在 Octane 關閉該檔，再從 Blender 匯出，然後重新載入。否則匯出會失敗。
 
 ---
 

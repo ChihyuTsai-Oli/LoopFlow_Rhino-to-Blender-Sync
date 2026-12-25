@@ -6,8 +6,8 @@ An optional Blender add-on installed separately from R2B Sync. Download `r2b_too
 
 | Tool | Purpose |
 |---|---|
-| **Export as Objects** | Export each checked top-level Collection as a separate USDZ, with objects moved to the world origin. File and USD names are rewritten to letters, digits, and underscores for Octane import. |
-| **Export as Scene** | Export each checked top-level Collection as a separate USDZ, keeping the original locations. File and USD names use the same ASCII rewrite. |
+| **Export as Objects** | Export each checked top-level Collection as a separate USDZ, with objects moved to the world origin. |
+| **Export as Scene** | Export each checked top-level Collection as a separate USDZ, keeping the original locations. |
 | **Rename Collections** | Rename selected Collections in a batch. |
 | **Rename Objects by Collections** | Name objects from their Collection. |
 | **Rename Objects** | Number selected objects by their positions in plan. |
@@ -18,9 +18,9 @@ An optional Blender add-on installed separately from R2B Sync. Download `r2b_too
 | **Delete Objects From Group** | Delete the active parent while keeping its children. |
 | **Material Isolator** | Give selected Meshes separate materials so instances can look different. |
 
-After import, Octane material connections follow material names. Renaming a Blender object and exporting again does not break those connections. Renaming a material does, and the sockets must be reconnected. Octane sees the rewritten name, so `25中文` becomes `_25__`.
+After import, Octane material connections follow material names. Renaming a Blender object and exporting again does not break those connections. Renaming a material does, and the sockets must be reconnected.
 
-If Octane already has that USDZ open at the same path, close the file in Octane first, then export from Blender and load it again. Otherwise Windows keeps the file locked and the export fails.
+If Octane already has that USDZ open at the same path, close the file in Octane first, then export from Blender and load it again. Otherwise the export fails.
 
 ---
 
