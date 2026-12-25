@@ -1,5 +1,11 @@
 # Changelog
 
+## [toolbox-1.2.0] - 2026-12-26
+
+ToolBox 匯出不再把其他 Collection 關到無法重開。Export 分成 Export as Objects（物件放到世界原點）與 Export as Scene（保留原位置）；已取消 Export All。檔名與 USD 內名稱只留英文、數字與底線，方便匯入 Octane。Octane 材質線跟材質名稱走；同一路徑再匯出前請先關閉已開啟的 USDZ。這不改變 R2B `v3.1.3`。不要覆寫 `toolbox-1.1.1`，也不要把這個 tag 設成 repository latest。
+
+ToolBox export no longer leaves other Collections unable to reopen. Export is split into Export as Objects (moved to the world origin) and Export as Scene (original locations). Export All is removed. File and USD names keep only letters, digits, and underscores for Octane import. Octane material connections follow material names; close an open USDZ before exporting to the same path. This does not change R2B `v3.1.3`. Do not overwrite `toolbox-1.1.1`, and do not mark this tag as the repository latest.
+
 ## [3.1.3] - 2026-11-30
 
 `RBModels` keeps the previous `R2B.3dm` in the same folder as `R2B_YYMMDD_HHMMSS.3dm`. Blender still reads the file without a stamp. Do not overwrite `v3.1.2`. Quit Rhino completely after install.
