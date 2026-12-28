@@ -28,6 +28,8 @@ Rhino 端裝一份 `.yak`（內含 Blender Sync zip）。跑正式指令後，zi
 
 在 Rhino 8／9 的 `PackageManager` 安裝 **loopflow Rhino to Blender Sync**，重新開啟 Rhino，執行一次 `RBOpen`。在 Blender 的 **Edit → Preferences → Add-ons → Install from Disk** 安裝「文件\LoopFlow\Rhino to Blender Sync」中的 zip，並啟用 **Rhino to Blender Sync**。
 
+也可從 [Releases](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Blender-Sync/releases/latest) 下載最新的 `.yak`，在 Package Manager 選擇從檔案安裝。
+
 [使用說明總覽](./docs/USER_GUIDE_zh-TW.md) · [指令說明](./docs/COMMANDS_zh-TW.md) · [教學影片](https://www.youtube.com/playlist?list=PLiJmu8T_uzJJTnDl6HLSOFZ3DimkI9bV8)
 
 ## 系統需求

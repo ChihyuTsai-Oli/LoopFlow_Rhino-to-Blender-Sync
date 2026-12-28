@@ -28,6 +28,8 @@ Full command notes: [LoopFlow R2B Navigation](./docs/README.md).
 
 Install **loopflow Rhino to Blender Sync** through `PackageManager` in Rhino 8 or 9, restart Rhino, and run `RBOpen` once. In Blender, use **Edit → Preferences → Add-ons → Install from Disk** to install the zip in Documents\LoopFlow\Rhino to Blender Sync, then enable **Rhino to Blender Sync**.
 
+You can also download the latest `.yak` from [Releases](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Blender-Sync/releases/latest) and install from file.
+
 [Overview](./docs/USER_GUIDE.md) · [Commands](./docs/COMMANDS.md) · [Tutorials](https://www.youtube.com/playlist?list=PLiJmu8T_uzJJTnDl6HLSOFZ3DimkI9bV8)
 
 ## System requirements
