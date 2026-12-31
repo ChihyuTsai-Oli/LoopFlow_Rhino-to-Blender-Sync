@@ -45,13 +45,13 @@ To get started:
 
 1. In Rhino 9, install McNeel's `Rhino-MCP-Platform` from `PackageManager`, then follow the [official instructions](https://mcneel.github.io/RhinoAI/) to connect your AI. To let the AI operate Blender, connect the MCP of Blender to the same AI as well.
 2. Open a copy of your project the first time, and run `MCPStart` in Rhino.
-3. Tell the AI:
+3. Give the AI the prompt below.
+
+**In every new AI conversation, first have the AI run any R2B command, or any Blender panel feature.** Connecting through MCP does not give the AI the guide. Running one does. The feature itself does not run and your files are not touched. Once the AI has the guide, ask your questions or have it work for you. Your own work is not affected.
 
 > Use MCP to run `RBOpen` in the Rhino I have open, get the LoopFlow R2B guide for AI, and follow it. Start by telling me the current project status. Do not change anything.
 
 If the AI is only connected to Blender, replace "run `RBOpen` in the Rhino I have open" with "run `bpy.ops.loopflow_r2b_dev.open_health()` in Blender".
-
-It does not have to be this one: whenever an AI directly runs any R2B command, or any Blender panel feature, it gets the guide first and your files are not touched. Your own work is not affected.
 
 If your AI cannot connect at all, give it `Documents\LoopFlow\Rhino to Blender Sync\AI_GUIDE.md` and you can still ask about features. If the file is missing, click any toolbar button once and it appears.
 
