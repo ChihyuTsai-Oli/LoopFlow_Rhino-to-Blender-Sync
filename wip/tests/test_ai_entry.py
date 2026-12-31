@@ -138,5 +138,49 @@ class CommandLineTests(unittest.TestCase):
         self.assertIn("ai_connect.py", code)
 
 
+class TwoProductsTests(unittest.TestCase):
+    """R2B 與 R2O 的模組同名；同一段程式交替呼叫時，各自要用自己的模組。"""
+
+    def test_products_can_be_called_in_turn(self):
+        import runpy
+        import shutil
+        import sys
+        import tempfile
+
+        saved_modules, saved_path = dict(sys.modules), list(sys.path)
+        source = WIP / "src" / "rhino"
+        with tempfile.TemporaryDirectory() as tmp:
+            try:
+                products = {}
+                for name in ("one", "two"):
+                    root = Path(tmp) / name / "rhino"
+                    (root / "entrypoints").mkdir(parents=True)
+                    (root / "commands").mkdir()
+                    for folder in (root, root / "commands"):
+                        (folder / "__init__.py").write_text("", encoding="utf-8")
+                    shutil.copy(source / "ai_connect.py", root)
+                    shutil.copy(source / "entrypoints" / "_isolate.py", root / "entrypoints")
+                    (root / "commands" / "only_{}.py".format(name)).write_text(
+                        "NAME = {!r}".format(name), encoding="utf-8"
+                    )
+                    (root / "ai.py").write_text(
+                        "def prepare(): pass\n"
+                        "def status(doc=None):\n"
+                        "    from rhino.commands.only_{0} import NAME\n"
+                        "    return NAME\n"
+                        "run = commands = guide = status\n".format(name),
+                        encoding="utf-8",
+                    )
+                    products[name] = runpy.run_path(str(root / "ai_connect.py"))["ai"]
+                for name in ("one", "two", "one", "one", "two"):
+                    self.assertEqual(products[name].status(), name)
+                    self.assertEqual(products[name].run(), name)
+            finally:
+                for name in set(sys.modules) - set(saved_modules):
+                    del sys.modules[name]
+                sys.modules.update(saved_modules)
+                sys.path[:] = saved_path
+
+
 if __name__ == "__main__":
     unittest.main()

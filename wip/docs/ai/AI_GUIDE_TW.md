@@ -111,7 +111,7 @@ bpy.ops.loopflow_toolbox.export_selected_scene_usd(directory=folder)
 - 一個構件由多個零件組成時，在原點建模並用 Export as Scene。用 Export as Objects 會讓零件疊在一起，除非先把零件掛到同一個父物件。
 - 名稱只留英文、數字與底線，其他字元變成 `_`。
 - 檔名就是 Collection 名稱。先更新過參照再建高模時，`R2B` 裡已經有同名的 Collection，Blender 會把新的改成 `Stool.001`，檔名就對不上。用 `collection.rename("Stool", mode="ALWAYS")` 把名稱讓給高模，之後更新參照也不會再改變。
-- 高模放在原點製作。原點對應 Rhino 裡 Block 的插入點，或點的位置。
+- 高模放在原點製作。原點對應 Rhino 裡 Block 的插入點，或點的位置。方向與 Rhino 的 X、Y、Z 相同，高模的方向要和 Block 定義本身一致（還沒旋轉時的樣子），不是照場景裡已旋轉的參照。尺寸從 Rhino 的 Block 定義量，換算成公尺。
 - Octane 正在使用同一份檔案時，新檔會存成 `名稱_waiting.usdz`。到 Octane 執行 LoopFlow R2O 的 `R2O_Model.lua` 就會換上。
 - 執行後看資料夾裡的檔案時間，確認匯出了哪些檔案。
 
@@ -132,7 +132,8 @@ bpy.ops.loopflow_toolbox.export_selected_scene_usd(directory=folder)
 
 **三個軟體一起用**（需要 [LoopFlow R2O](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Octane-Sync)）：
 - 改一個高模：Blender 修改 → ToolBox 匯出 → Octane 執行 `R2O_Model.lua`（檔案正在使用時）。
-- 新增一種構件：Rhino 建低模 → `RBModels` → Blender Update Models 當參照，建高模 → ToolBox 匯出 → Rhino 用 R2O 送出點位 → Octane 套用點位並接上 USD。
+- 新增一種構件：Rhino 在 `R2O` 底下建子圖層並放低模 → 送到 Blender 當參照（見下方）→ 建高模 → ToolBox 匯出 → Rhino 用 R2O 送出點位 → Octane 套用點位並接上 USD。
+- 低模怎麼送：`RBModels` 每次只送一個圖層，並取代 Blender 裡上一次的主模型。Blender 已經有主模型時，用 `RBObjects` 送低模，再用 Import Objects 加入，兩邊都會保留。只需要構件時，才用 `RBModels layer="R2O"`。
 
 ## 5. 觀念
 
@@ -140,7 +141,7 @@ bpy.ops.loopflow_toolbox.export_selected_scene_usd(directory=folder)
 |---|---|
 | 為什麼是單向 | Rhino 是模型的來源。Blender 的修改不會回到 Rhino，形狀要改就回 Rhino 改 |
 | `R2B` Collection | Sync 與 Update 都會**整個刪掉重建**。直接改裡面的物件，下次更新就不見。自己做的內容放在其他 Collection |
-| Sync 與 Update | 幾何的處理完全相同，差別只在材質：Sync 重設同名材質，Update 保留 |
+| Sync 與 Update | 幾何的處理完全相同，差別只在材質：Sync 重設同名材質，Update 保留。要調整的是原本那個材質；另外指定別的材質給 `R2B` 裡的物件，更新後物件重建，指定就會不見 |
 | 材質從哪裡來 | 依 Rhino 圖層建立，名稱是「父圖層::圖層」。改了 Rhino 圖層名稱，Blender 就會出現新材質，要重新調整 |
 | 為什麼要先存檔 | 交換檔放在 .3dm 旁邊，沒存檔就沒有位置可放。只需要存過一次，匯出的是目前畫面上的模型 |
 | Work Folder | Blender 靠它找到交換檔。設成 .3dm 所在的資料夾，不是 `_LoopFlow_Config` |

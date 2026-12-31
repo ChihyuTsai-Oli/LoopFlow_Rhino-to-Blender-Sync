@@ -111,7 +111,7 @@ bpy.ops.loopflow_toolbox.export_selected_scene_usd(directory=folder)
 - For a component made of several parts, model it at the origin and use Export as Scene. Export as Objects would stack the parts, unless they share one parent.
 - Names keep letters, digits and underscores. Everything else becomes `_`.
 - The file is named after the collection. If the reference was updated before the detailed model was created, `R2B` already has a collection of that name, so Blender names the new one `Stool.001` and the file no longer matches. Use `collection.rename("Stool", mode="ALWAYS")` to give the name to the detailed model. Later updates of the reference will not change it.
-- Build the detailed model at the origin. The origin matches the insertion point of the Rhino block, or the point itself.
+- Build the detailed model at the origin. The origin matches the insertion point of the Rhino block, or the point itself. Axes are the same as in Rhino. Match the direction of the block definition before rotation, not the rotated references in the scene. Measure sizes from the block definition in Rhino and convert them to meters.
 - If Octane is using the file, the new one is kept as `Name_waiting.usdz`. Run `R2O_Model.lua` from LoopFlow R2O in Octane to switch.
 - Check file times in the folder afterwards to confirm what was exported.
 
@@ -132,7 +132,8 @@ bpy.ops.loopflow_toolbox.export_selected_scene_usd(directory=folder)
 
 **All three programs** (needs [LoopFlow R2O](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Octane-Sync)):
 - Change a detailed model: edit in Blender → export with ToolBox → run `R2O_Model.lua` in Octane if the file is in use.
-- Add a kind of component: simple model in Rhino → `RBModels` → Blender Update Models as reference, then build the detailed model → export with ToolBox → send points from Rhino with R2O → apply the points in Octane and connect the USD.
+- Add a kind of component: simple model on a sublayer of `R2O` in Rhino → send it to Blender as reference (see below) → build the detailed model → export with ToolBox → send points from Rhino with R2O → apply the points in Octane and connect the USD.
+- How to send the simple model: `RBModels` sends one layer at a time and replaces the previous main model in Blender. If Blender already has a main model, send the simple model with `RBObjects` and add it with Import Objects, so both stay. Use `RBModels layer="R2O"` only when you need just the components.
 
 ## 5. Concepts
 
@@ -140,7 +141,7 @@ bpy.ops.loopflow_toolbox.export_selected_scene_usd(directory=folder)
 |---|---|
 | Why one way | Rhino is the source of the model. Changes in Blender never return to Rhino, so change shapes in Rhino |
 | The `R2B` collection | Sync and Update both **delete and rebuild it completely**. Edits inside it are lost on the next update. Keep your own work in other collections |
-| Sync and Update | Geometry is handled the same way. Only materials differ: Sync resets materials of the same name, Update keeps them |
+| Sync and Update | Geometry is handled the same way. Only materials differ: Sync resets materials of the same name, Update keeps them. Adjust the existing material. If you assign a different material to an object in `R2B`, the assignment is lost because the object is rebuilt |
 | Where materials come from | Rhino layers, named `Parent::Layer`. Renaming a Rhino layer creates a new material in Blender that has to be adjusted again |
 | Why save first | Exchange files live next to the .3dm, so an unsaved file has no place for them. Saving once is enough. The current model on screen is exported |
 | Work Folder | How Blender finds the exchange files. It is the folder of the .3dm, not `_LoopFlow_Config` |
