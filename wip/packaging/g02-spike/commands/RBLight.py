@@ -206,6 +206,11 @@ def _run():
     global _started
     try:
         src = Path(_prepare_src())
+        from rhino.ai import called_by_ai, command_line_notice
+
+        if called_by_ai():
+            print(command_line_notice(_CMD))
+            return
         from foundation.user_assets import find_templates, sync_user_assets
 
         templates = find_templates(src)

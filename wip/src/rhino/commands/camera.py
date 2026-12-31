@@ -35,11 +35,11 @@ def _sticky():
     return sc.sticky
 
 
-def capture_active_camera() -> Result:
-    """從 ActiveView 擷取相機；無視角則 fail。"""
+def capture_active_camera(doc: Any = None) -> Result:
+    """從文件的 ActiveView 擷取相機；未指定文件則用 ActiveDoc。無視角則 fail。"""
     import Rhino  # type: ignore
 
-    doc = Rhino.RhinoDoc.ActiveDoc
+    doc = doc or Rhino.RhinoDoc.ActiveDoc
     if not doc:
         return Result.fail("No active document", stage="capture_camera")
     view = doc.Views.ActiveView

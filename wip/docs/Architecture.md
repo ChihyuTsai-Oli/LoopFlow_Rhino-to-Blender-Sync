@@ -105,6 +105,8 @@ Open      RBOpen                    （不寫交換檔）                       
 |                  live     真正連 Rhino 的執行環境
 |                  memory   不需 Rhino 的替身，給自動測試用
 |   ui/            layer_picker 階層圖層樹；Rhino 9 只列最上層
+|   ai.py          AI 入口：run／status／commands／guide，不開視窗
+|   ai_connect.py  AI 的連線起點：先清掉同名套件再載入 ai
 +--------------------------------------------------------------------------+
                   |
                   v  兩端都用得到的「資料格式與安全寫檔」
@@ -118,6 +120,7 @@ Open      RBOpen                    （不寫交換檔）                       
 |   health         健康摘要          object_stamp  物件檔時戳命名
 |   box_mapping    Box Projection 節點組的資料
 |   user_assets    把安裝包範本拷到「文件\LoopFlow\」
+|   ai_core        AI 入口的回傳格式與指令清單（R2B、R2O 各一份，內容相同）
 |   docs           公開說明入口網址  result／log／stub
 +--------------------------------------------------------------------------+
                   |

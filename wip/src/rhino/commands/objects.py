@@ -2,7 +2,7 @@
 """Rhino 選取組件通道：只匯出目前選取 → models/R2B_Objects_時戳.3dm。"""
 from __future__ import annotations
 
-from typing import List
+from typing import List, Optional, Sequence
 
 from foundation.atomic import atomic_publish_from_pending
 from foundation.log import append_log
@@ -33,8 +33,8 @@ def _selected_ids() -> List[str]:
     return [str(oid) for oid in ids]
 
 
-def publish_objects_once() -> Result:
-    """發布選取物件；Block 各自展開成獨立幾何。沒選取＝擋住。"""
+def publish_objects_once(object_ids: Optional[Sequence[str]] = None) -> Result:
+    """發布指定物件，未指定則用目前選取；Block 各自展開成獨立幾何。沒選取＝擋住。"""
     session = open_session()
     saved = require_saved_document_path(session.document_path())
     if not saved.ok:
@@ -48,7 +48,7 @@ def publish_objects_once() -> Result:
     pending = pending_path_for(final)
 
     def _action() -> Result:
-        ids = _selected_ids()
+        ids = _selected_ids() if object_ids is None else list(object_ids)
         if not ids:
             return Result.blocked("Select objects to export first", stage="objects_select")
 

@@ -16,7 +16,7 @@ def ensure_src() -> str:
     if (here / "foundation").is_dir():
         root = here
     else:
-        root = here.parents[2]
+        root = here.parents[1]
     path = str(root)
     if path not in sys.path:
         sys.path.insert(0, path)

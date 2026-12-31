@@ -32,6 +32,10 @@ You can also download the latest `.yak` from [Releases](https://github.com/Chihy
 
 [Overview](./docs/USER_GUIDE.md) · [Commands](./docs/COMMANDS.md) · [Tutorials](https://www.youtube.com/playlist?list=PLiJmu8T_uzJJTnDl6HLSOFZ3DimkI9bV8)
 
+## Using AI
+
+Give `Documents\LoopFlow\Rhino to Blender Sync\AI_GUIDE.md` to your AI and ask about features and concepts. An AI connected to Rhino and Blender through MCP can also send the model, camera and light positions for you. If something is missing, it asks you first. Use a copy of the project the first time.
+
 ## System requirements
 
 - **Rhino 8 and Rhino 9** (Windows). Both install the same package. `rh8_0` in the filename is the package tag; Rhino 9 installs this file too.

@@ -969,11 +969,16 @@ def export_ids_to_3dm(
                     if added_view:
                         try:
                             named = Rhino.DocObjects.ViewInfo(vp)
-                            named.Name = "R2B_Active"
+                            # ViewInfo 與來源視窗共用名稱，寫完一定要改回，否則 Rhino 視窗會被改名
+                            original_name = str(vp.Name)
                             try:
-                                out.NamedViews.Add(named)
-                            except Exception:
-                                out.AllNamedViews.Add(named)
+                                named.Name = "R2B_Active"
+                                try:
+                                    out.NamedViews.Add(named)
+                                except Exception:
+                                    out.AllNamedViews.Add(named)
+                            finally:
+                                named.Name = original_name
                         except Exception:
                             pass
         except Exception:

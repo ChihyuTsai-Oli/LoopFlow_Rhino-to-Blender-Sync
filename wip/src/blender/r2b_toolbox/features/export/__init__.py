@@ -261,6 +261,7 @@ def run_collection_export(context, target_col, output_dir, move_to_origin=True):
             export_uvmaps=True,
             export_normals=True,
             export_materials=True,
+            convert_world_material=False,  # 不把場景的環境貼圖包進每一份
             use_instancing=True,
             evaluation_mode="VIEWPORT",
         )

@@ -1,0 +1,125 @@
+# -*- coding: utf-8 -*-
+"""AI 入口：不開視窗、缺答案不寫入，說明檔與程式一致。"""
+from __future__ import annotations
+
+import sys
+import unittest
+from pathlib import Path
+
+WIP = Path(__file__).resolve().parents[1]
+SRC = WIP / "src"
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+
+from foundation.ai_core import Command, NeedsInput, execute, question
+from foundation.result import Result
+from rhino import ai
+
+GUIDES = [WIP / "docs" / "ai" / name for name in ("AI_GUIDE_TW.md", "AI_GUIDE.md")]
+
+
+def _need(layer=None):
+    if not layer:
+        raise NeedsInput(question("layer", "Which layer?", ["A", "B"], suggested="B"))
+    return Result.success("done " + layer, data="x.3dm")
+
+
+def _boom():
+    raise ValueError("bad")
+
+
+CASES = (
+    Command("RBNeed", "", _need, {"layer": ""}),
+    Command("RBBlock", "", lambda: Result.blocked("Save first")),
+    Command("RBBoom", "", _boom),
+)
+
+
+class ExecuteTests(unittest.TestCase):
+    def test_missing_answer_returns_question(self):
+        reply = execute(CASES, "RBNeed", {})
+        self.assertEqual((reply["ok"], reply["status"]), (False, "needs_input"))
+        self.assertEqual(
+            reply["questions"],
+            [{"answer": "layer", "message": "Which layer?", "options": ["A", "B"], "suggested": "B"}],
+        )
+
+    def test_success_ignores_case_and_returns_data(self):
+        reply = execute(CASES, "rbneed", {"layer": "A"})
+        self.assertEqual((reply["ok"], reply["status"], reply["data"]), (True, "ok", "x.3dm"))
+
+    def test_unknown_names_run_nothing(self):
+        self.assertIn("RBNeed", execute(CASES, "RBNope", {})["message"])
+        reply = execute(CASES, "RBNeed", {"layr": "A"})
+        self.assertEqual(reply["status"], "failed")
+        self.assertIn("Nothing was run", reply["message"])
+
+    def test_blocked_and_errors_never_raise(self):
+        self.assertEqual(execute(CASES, "RBBlock", {})["status"], "blocked")
+        self.assertEqual(execute(CASES, "RBBoom", {})["status"], "failed")
+
+
+class GuideTests(unittest.TestCase):
+    def test_guides_list_every_command_and_answer(self):
+        for path in GUIDES:
+            text = path.read_text(encoding="utf-8")
+            for name, item in ai.commands().items():
+                self.assertIn("| `{}` |".format(name), text, path.name)
+                for answer in item["answers"]:
+                    self.assertIn("`{}`".format(answer), text, path.name)
+
+    def test_guides_have_matching_structure(self):
+        shapes = []
+        for path in GUIDES:
+            lines = path.read_text(encoding="utf-8").splitlines()
+            shapes.append(
+                (
+                    [line.split(" ")[0] for line in lines if line.startswith("#")],
+                    sum(line.startswith("|") for line in lines),
+                )
+            )
+        self.assertEqual(shapes[0], shapes[1])
+
+    def test_guides_name_real_blender_operators(self):
+        import re
+
+        code = "".join(
+            path.read_text(encoding="utf-8") for path in (SRC / "blender").rglob("*.py")
+        )
+        for path in GUIDES:
+            text = path.read_text(encoding="utf-8")
+            for name in set(re.findall(r"loopflow_(?:r2b_dev|toolbox)\.\w+", text)):
+                self.assertIn('"{}"'.format(name), code, path.name)
+            for name in set(re.findall(r"loopflow_toolbox_export\w+", text)):
+                self.assertIn('"{}"'.format(name), code, path.name)
+
+    def test_guide_topics_and_language(self):
+        self.assertTrue(ai.guide().startswith("# LoopFlow R2B：給 AI"))
+        self.assertTrue(ai.guide(language="en").startswith("# LoopFlow R2B: instructions"))
+        for topic in ai.HELP_TOPICS:
+            self.assertNotEqual(ai.guide(topic), ai.guide(topic, "en"))
+            self.assertNotIn("not found", ai.guide(topic))
+        self.assertIn("overview", ai.guide("nope"))
+
+
+class CommandLineTests(unittest.TestCase):
+    def test_every_packaged_command_stops_for_ai_before_running(self):
+        folder = WIP / "packaging" / "g02-spike" / "commands"
+        files = sorted(folder.glob("RB*.py"))
+        self.assertTrue(files)
+        for path in files:
+            text = path.read_text(encoding="utf-8")
+            self.assertLess(text.index("if called_by_ai()"), text.index("sync_user_assets(src_root"))
+
+    def test_people_are_not_stopped_outside_rhino(self):
+        self.assertFalse(ai.called_by_ai())
+
+    def test_notice_contains_runnable_code(self):
+        notice = ai.command_line_notice("RBModels")
+        code = notice.split("\n\n", 1)[1]
+        compile(code, "notice", "exec")
+        self.assertIn("ai_connect.py", code)
+
+
+if __name__ == "__main__":
+    unittest.main()

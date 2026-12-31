@@ -57,10 +57,19 @@ def copy_tree(src: Path, dest: Path, keep_names: FrozenSet[str]) -> bool:
     return copied
 
 
-def _fill_product_dir(dest: Path, zips, stamp_src: str) -> None:
+def installed_version(src_root: Path) -> str:
+    """套件戳記的版號；開發 repo 沒有戳記。"""
+    templates = find_templates(src_root)
+    stamp = templates / STAMP_NAME if templates is not None else None
+    if stamp is None or not stamp.is_file():
+        return "development"
+    return stamp.read_text(encoding="utf-8").strip()
+
+
+def _fill_product_dir(dest: Path, files, stamp_src: str) -> None:
     dest.mkdir(parents=True, exist_ok=True)
-    for zip_path in zips:
-        shutil.copy2(zip_path, dest / zip_path.name)
+    for path in files:
+        shutil.copy2(path, dest / path.name)
     if stamp_src:
         (dest / STAMP_NAME).write_text(stamp_src + "\n", encoding="utf-8")
 
@@ -93,7 +102,7 @@ def sync_user_assets(
     pending = target.with_name(target.name + ".pending")
     if pending.exists():
         shutil.rmtree(pending)
-    _fill_product_dir(pending, zips, stamp_src)
+    _fill_product_dir(pending, zips + sorted(templates.glob("AI_GUIDE*.md")), stamp_src)
     if target.exists():
         shutil.rmtree(target)
     pending.rename(target)

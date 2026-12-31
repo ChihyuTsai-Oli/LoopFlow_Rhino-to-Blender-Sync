@@ -177,6 +177,8 @@ def read_3dm(
 
         # Skip unsupported object types early
         if og.ObjectType not in converters.RHINO_TYPE_TO_IMPORT and og.ObjectType != r3d.ObjectType.InstanceReference:
+            if og.ObjectType == r3d.ObjectType.Point:
+                continue  # 點位不進模型，屬正常
             print("Unsupported object type: {}".format(og.ObjectType))
             continue
 

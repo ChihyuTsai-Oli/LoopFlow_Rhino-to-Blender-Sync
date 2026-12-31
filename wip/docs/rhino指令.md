@@ -34,6 +34,15 @@ E:\_GitHub\LoopFlow_Rhino-to-Blender-Sync\wip\src\rhino\entrypoints\
 | `RBLightPush` | Sync Lights | 手動推送燈光點位 JSON 一次 | **已接** |
 | `RBOpen` | Open / Health；Open Docs | 四顆等寬：Config／live／models／Docs | **已接** |
 
+## AI 入口
+
+`src/rhino/ai.py`。用 `runpy.run_path` 執行 `src/rhino/ai_connect.py` 取得 `ai`，使用方式見 `ai/AI_GUIDE_TW.md`。
+
+- 上表指令除 `RBOpen` 外都可用 `ai.run`；`RBOpen` 由 `ai.status` 取代。開關型指令要明確指定 `auto`，不用切換。
+- 缺答案時不開視窗、不寫入，回傳 `needs_input` 與問題。不認得的答案名稱會被拒絕。
+- yak 指令開頭用 `CommandWindowCaptureEnabled` 判斷是不是 AI 經命令列執行；是就只印取得說明的程式碼。人按按鈕或打指令不受影響。
+- 新增指令或答案時，`AI_GUIDE_TW.md` 與 `AI_GUIDE.md` 要一起改，`test_ai_entry.py` 會核對。
+
 ## 開發按鈕巨集（ScriptEditor，可直接貼上）
 
 **正式工具列不要用下面這段。** 正式左鍵請用下一節 `! _RBModels` 等。
