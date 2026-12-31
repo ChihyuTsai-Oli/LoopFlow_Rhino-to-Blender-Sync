@@ -8,8 +8,10 @@ import tempfile
 import time
 
 import bpy
+
 from mathutils import Vector
 
+from ... import ai
 from ...constants import PARENT_PANEL_ID
 
 PROP_EXPORT_SELECTED = "loopflow_toolbox_export_selected"
@@ -458,6 +460,7 @@ _CLASSES = (
 
 
 def register():
+    ai.guard(_CLASSES)
     for cls in _CLASSES:
         bpy.utils.register_class(cls)
     setattr(

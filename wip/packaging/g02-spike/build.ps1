@@ -120,6 +120,14 @@ if ($LASTEXITCODE -ge 8) {
     throw "robocopy ToolBox failed: $LASTEXITCODE"
 }
 $LASTEXITCODE = 0
+# AI guide and help inside each add-on, so an AI connected only to Blender can read them.
+$AiDocs = @(Get-ChildItem -LiteralPath (Join-Path $RepoRoot "wip\docs\ai") -Filter "AI_GUIDE*.md" -File)
+$AiDocs += Get-ChildItem -LiteralPath (Join-Path $RepoRoot "docs") -Filter "*.md" -File | Where-Object { $_.Name -ne "README.md" }
+foreach ($Inner in @($ZipInner, $ToolBoxInner)) {
+    $AiDest = Join-Path $Inner "ai_docs"
+    New-Item -ItemType Directory -Force -Path $AiDest | Out-Null
+    $AiDocs | Copy-Item -Destination $AiDest -Force
+}
 $ZipOut = Join-Path $Templates "r2b_sync.zip"
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 if (Test-Path -LiteralPath $ZipOut) {

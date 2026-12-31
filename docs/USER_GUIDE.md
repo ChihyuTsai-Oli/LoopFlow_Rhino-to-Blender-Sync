@@ -14,7 +14,7 @@ Save the Rhino .3dm, then point Blender's **Work Folder** to the folder containi
 
 The sync panel is on Blender's **LoopFlow** tab in the 3D View. Box Projection is in the Shader Editor; [R2B ToolBox](./TOOLBOX.md) is a separate add-on installed together with R2B.
 
-To ask questions or let an AI work for you, give it `Documents\LoopFlow\Rhino to Blender Sync\AI_GUIDE.md`.
+To ask questions or let an AI work for you, see [Working with AI](../README.md#working-with-ai).
 
 ---
 

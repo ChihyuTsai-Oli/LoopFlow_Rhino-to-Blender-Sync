@@ -27,6 +27,13 @@ if ($LASTEXITCODE -ge 8) {
 }
 $LASTEXITCODE = 0
 
+# AI guide and help inside each add-on, so an AI connected only to Blender can read them.
+$AiDocs = @(Get-ChildItem -LiteralPath (Join-Path $RepoRoot "wip\docs\ai") -Filter "AI_GUIDE*.md" -File)
+$AiDocs += Get-ChildItem -LiteralPath (Join-Path $RepoRoot "docs") -Filter "*.md" -File | Where-Object { $_.Name -ne "README.md" }
+$AiDest = Join-Path $ZipInner "ai_docs"
+New-Item -ItemType Directory -Force -Path $AiDest | Out-Null
+$AiDocs | Copy-Item -Destination $AiDest -Force
+
 $ZipOut = Join-Path $OutDir $ZipName
 if (Test-Path -LiteralPath $ZipOut) {
     Remove-Item -LiteralPath $ZipOut -Force

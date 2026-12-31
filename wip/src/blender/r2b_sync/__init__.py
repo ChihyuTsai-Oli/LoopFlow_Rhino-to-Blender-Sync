@@ -8,7 +8,7 @@ Models Update／Import 使用內嵌 `import_3dm` fork（含 rhino3dm wheels）�
 bl_info = {
     "name": "Rhino to Blender Sync",
     "author": "Chihyu Tsai",
-    "version": (0, 0, 19),
+    "version": (0, 0, 20),
     "blender": (5, 2, 1),
     "location": "N-Panel > LoopFlow; Shader Editor > LoopFlow > Box Projection",
     "description": "R2B 3.0 Sync: Models, Camera, Light, Open; Shader Editor Box Projection; embedded import_3dm",
@@ -26,6 +26,7 @@ import bpy
 from bpy.props import StringProperty
 from bpy_extras.io_utils import ImportHelper
 
+from . import ai
 from . import box_proj
 from . import camera_sync
 from . import health_sync
@@ -327,6 +328,7 @@ _CLASSES = (
 
 
 def register():
+    ai.guard(_CLASSES)
     for cls in _CLASSES:
         bpy.utils.register_class(cls)
     bpy.types.Scene.r2b_sync_folder = bpy.props.StringProperty(

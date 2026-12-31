@@ -31,6 +31,10 @@
 
 Shader Editor 的 **Box Projection** 可載入 PBR 貼圖並使用方盒投影，不必先製作 UV。
 
+## 由 AI 操作
+
+AI 不會按這些按鈕，而是依隨附的 AI 操作說明執行同樣的功能。AI 用 MCP 直接執行任一 `RB` 指令，或任一個 Blender 面板功能時，不會開視窗，也不會動到檔案，只會取得這份說明；你自己執行時不受影響。也可以直接問 AI 這頁的指令怎麼用。連線方式與提示句見 [可與 AI 協作](../README_zh-TW.md#可與-ai-協作)。
+
 ---
 
 [LoopFlow R2B 導覽](./README.md) · [使用說明總覽](./USER_GUIDE_zh-TW.md) · 指令說明 · [R2B ToolBox](./TOOLBOX_zh-TW.md)

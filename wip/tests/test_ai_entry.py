@@ -90,8 +90,37 @@ class GuideTests(unittest.TestCase):
             text = path.read_text(encoding="utf-8")
             for name in set(re.findall(r"loopflow_(?:r2b_dev|toolbox)\.\w+", text)):
                 self.assertIn('"{}"'.format(name), code, path.name)
+            for name in set(re.findall(r'ai\.run\("([a-z_]+)"', text)):
+                self.assertRegex(code, r'bl_idname = "loopflow_(r2b_dev|toolbox)\.{}"'.format(name))
             for name in set(re.findall(r"loopflow_toolbox_export\w+", text)):
                 self.assertIn('"{}"'.format(name), code, path.name)
+
+    def test_blender_operators_hand_the_guide_to_ai_first(self):
+        """每個註冊 operator 的地方都要先加判斷；兩個外掛的 ai.py 相同，說明一起打包。"""
+        blender = SRC / "blender"
+        copies = [(blender / name / "ai.py").read_text(encoding="utf-8") for name in ("r2b_sync", "r2b_toolbox")]
+        self.assertEqual(copies[0], copies[1])
+        checked = 0
+        for path in blender.rglob("*.py"):
+            text = path.read_text(encoding="utf-8")
+            if "for cls in _CLASSES:\n        bpy.utils.register_class(cls)" in text:
+                self.assertIn("    ai.guard(_CLASSES)\n    for cls in _CLASSES:\n", text, str(path))
+                checked += 1
+        self.assertEqual(checked, 4)
+        for script in ("packaging/g02-spike/build.ps1", "tools/pack_toolbox.ps1"):
+            self.assertIn('"ai_docs"', (WIP / script).read_text(encoding="utf-8"))
+
+    def test_guide_tells_ai_how_to_answer_questions(self):
+        """使用者可以直接問 AI：說明要列出每個主題，README 要有取得說明的提示句。"""
+        for path, heading in zip(GUIDES, ("## 9. 使用者問怎麼用時", "## 9. When the user asks")):
+            text = path.read_text(encoding="utf-8")
+            section = text[text.index(heading):]
+            for topic in ai.HELP_TOPICS:
+                self.assertIn('ai.guide("{}"'.format(topic), section)
+            for page in ("discussions", "issues"):
+                self.assertIn("LoopFlow_Rhino-to-Blender-Sync/" + page, section)
+        for name in ("README_zh-TW.md", "README.md"):
+            self.assertIn("`RBOpen`", (WIP.parent / name).read_text(encoding="utf-8").split("MCPStart")[1])
 
     def test_guide_topics_and_language(self):
         self.assertTrue(ai.guide().startswith("# LoopFlow R2B：給 AI"))

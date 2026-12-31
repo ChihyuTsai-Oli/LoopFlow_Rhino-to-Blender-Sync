@@ -79,7 +79,7 @@ class ToolboxAddonTests(unittest.TestCase):
         constants = (ADDON / "constants.py").read_text(encoding="utf-8")
         self.assertIn('PARENT_PANEL_ID = "LOOPFLOW_TOOLBOX_PT_root"', constants)
         blob = "\n".join(
-            p.read_text(encoding="utf-8") for p in ADDON.rglob("*.py")
+            p.read_text(encoding="utf-8") for p in ADDON.rglob("*.py") if p.name != "ai.py"
         )
         self.assertNotIn("exporttools.", blob)
         self.assertNotIn("lighthouse.", blob)

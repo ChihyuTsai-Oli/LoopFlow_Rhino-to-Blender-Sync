@@ -1,6 +1,6 @@
 # LoopFlow R2B：給 AI 的操作說明
 
-這份說明給協助使用者的 AI 閱讀。只需要這份檔案與已安裝的 R2B，不需要原始碼。能連到 Rhino、Blender 時可以直接操作；不能連線時，用第 5～8 節回答問題並教使用者按哪個按鈕。
+這份說明給協助使用者的 AI 閱讀。只需要這份檔案與已安裝的 R2B，不需要原始碼。能連到 Rhino、Blender 時可以直接操作；不能連線時，用第 5～9 節回答問題並教使用者按哪個按鈕。
 
 R2B 把 Rhino 的模型、相機與燈光位置**單向**送到 Blender。兩邊不直接連線，靠 .3dm 旁邊 `_LoopFlow_Config\loopflow_R2B\` 裡的交換檔溝通：Rhino 寫入，Blender 讀取。所以每次都是兩步，先在 Rhino 送出，再到 Blender 套用。
 
@@ -51,7 +51,7 @@ show(ai.status(doc))
 
 例：`show(ai.run("RBModels", doc, layer="Model"))`
 
-**不要用 Rhino 命令列執行 `RB…` 指令。** 那是給人用的，會開視窗等人點選。
+**不要用 Rhino 命令列執行 `RB…` 指令**（例如 `RunScript`、`run_command`）。那是給人用的：`run_command` 不會執行，只會回傳怎麼取得這份說明；`RunScript` 會開視窗等人點選，MCP 會停住。使用者請你用 `RBOpen` 取得說明時，你已經讀到這份，不必再執行。
 
 ### 讀懂回傳
 
@@ -66,27 +66,32 @@ R2B 不會改 Rhino 的物件，也不會替使用者存檔。
 
 ## 3. 在 Blender 操作
 
-Blender 的功能都是一般的 operator，用 Blender 的 Python 執行：
+用 Blender 的 Python 執行。這裡的 `ai` 是 Blender 外掛裡的，和第 2 節 Rhino 的 `ai` 不同：
 
 ```python
 import bpy
-scene = bpy.context.scene
-scene.r2b_sync_folder = r"D:\專案資料夾"   # .3dm 所在的資料夾，也就是 status 的 work_folder
-bpy.ops.loopflow_r2b_dev.update_models()
+from r2b_sync import ai          # 只裝 ToolBox 時改成 from r2b_toolbox import ai
+bpy.context.scene.r2b_sync_folder = r"D:\專案資料夾"   # .3dm 所在的資料夾，也就是 Rhino 端 status 的 work_folder
+result = ai.run("update_models")
+print(result)
 ```
 
-| 面板按鈕 | operator | 用途 |
-|---|---|---|
-| Sync Models | `loopflow_r2b_dev.import_models()` | 匯入或更新主模型，**同名材質重設為基本材質** |
-| Update Models | `loopflow_r2b_dev.update_models()` | 更新主模型，**保留已調整的同名材質** |
-| Import Objects | `loopflow_r2b_dev.import_objects(filepath=路徑)` | 加入 `RBObjects` 匯出的檔案，路徑在回傳的 `data` |
-| Camera Push Once | `loopflow_r2b_dev.camera_push()` | 套用視角一次 |
-| Camera Auto On／Off | `loopflow_r2b_dev.camera_auto_on()`／`camera_auto_off()` | 持續套用視角 |
-| Sync Lights | `loopflow_r2b_dev.sync_lights()` | 套用燈光點位一次 |
-| Light Auto On／Off | `loopflow_r2b_dev.light_auto_on()`／`light_auto_off()` | 持續套用燈光點位 |
+`ai.status()` 只讀目前的檔案與同步狀態，`ai.commands()` 列出全部功能與參數，`ai.guide()` 是這份說明。
 
-- 成功回傳 `{'FINISHED'}`；失敗會丟出 `RuntimeError`，內容就是原因。
-- 沒有 `loopflow_r2b_dev`＝這個 Blender 還沒安裝或啟用外掛，見下方「安裝外掛」。
+**不要直接呼叫 `bpy.ops.loopflow_…`。** 那是給人按按鈕用的；你直接呼叫時不會執行，只會印出這份說明。
+
+| 面板按鈕 | 執行方式 | 用途 |
+|---|---|---|
+| Sync Models | `ai.run("import_models")` | 匯入或更新主模型，**同名材質重設為基本材質** |
+| Update Models | `ai.run("update_models")` | 更新主模型，**保留已調整的同名材質** |
+| Import Objects | `ai.run("import_objects", filepath=路徑)` | 加入 `RBObjects` 匯出的檔案，路徑在回傳的 `data` |
+| Camera Push Once | `ai.run("camera_push")` | 套用視角一次 |
+| Camera Auto On／Off | `ai.run("camera_auto_on")`／`ai.run("camera_auto_off")` | 持續套用視角 |
+| Sync Lights | `ai.run("sync_lights")` | 套用燈光點位一次 |
+| Light Auto On／Off | `ai.run("light_auto_on")`／`ai.run("light_auto_off")` | 持續套用燈光點位 |
+
+- 看回傳的 `status`：`ok` 是完成；`failed` 是沒有完成，原因在 `message`。
+- 找不到 `r2b_sync`＝這個 Blender 還沒安裝或啟用外掛，見下方「安裝外掛」。
 - 相機套用在 3D 視窗，不會改場景裡的 Camera 物件。
 - 不確定要用 Sync 還是 Update 時：第一次匯入用 Sync，之後用 Update。材質已經調過就不要用 Sync。
 
@@ -110,17 +115,18 @@ R2B 更新後要重裝一次。取代舊版時，請使用者存檔並重開 Ble
 
 ### ToolBox
 
-ToolBox 把 Blender 的 Collection 匯出成 USDZ 給 Octane 或其他軟體。沒有 `loopflow_toolbox` 就是沒安裝。
+ToolBox 把 Blender 的 Collection 匯出成 USDZ 給 Octane 或其他軟體。找不到 `r2b_toolbox` 就是沒安裝。
 
 ```python
 import bpy
+from r2b_toolbox import ai
 folder = r"D:\專案資料夾\USD"
 for col in bpy.context.scene.collection.children:          # 只能匯出最上層的 Collection
     col.loopflow_toolbox_export_scene_selected = col.name in {"Seat", "Table"}
-bpy.ops.loopflow_toolbox.export_selected_scene_usd(directory=folder)
+print(ai.run("export_selected_scene_usd", directory=folder))
 ```
 
-| 匯出方式 | operator 與勾選屬性 | 位置 |
+| 匯出方式 | 功能名稱與勾選屬性 | 位置 |
 |---|---|---|
 | Export as Scene | `export_selected_scene_usd`、`loopflow_toolbox_export_scene_selected` | 保留在 Blender 的位置 |
 | Export as Objects | `export_selected_usd`、`loopflow_toolbox_export_selected` | 沒有父物件的**每個**物件各自移到原點 |
@@ -194,3 +200,23 @@ bpy.ops.loopflow_toolbox.export_selected_scene_usd(directory=folder)
 - 不要改 `R2B` Collection 裡的內容。
 - 開著 `RBCamera` 或 `RBLight` 持續送出時，結束前問使用者要不要停止。
 - 遇到這份說明沒寫的行為，直接說不確定，不要猜。
+
+## 9. 使用者問怎麼用時
+
+使用者可以直接問功能、觀念、注意事項，或請你教他。先讀對應的使用說明再回答：
+
+- `ai.guide("overview")`：完整流程與檔案位置
+- `ai.guide("commands")`：每個指令與 Blender 面板按鈕的用途
+- `ai.guide("toolbox")`：R2B ToolBox 的匯出與貼圖功能
+
+在 Rhino 或 Blender 都可以用 `ai.guide` 讀到。
+
+回答時：
+
+- 先根據這些說明與本說明回答，它們和使用者安裝的版本一致。兩個軟體都連不到時，只用本說明回答。
+- 還不夠時，可以上網查 R2B 的 GitHub：<https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Blender-Sync>。網站寫的是最新版，和隨附說明不同時以隨附說明為準，並告訴使用者答案來自網站。
+- 都沒寫到，或你不能上網，就說不確定，不要猜。請使用者到 <https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Blender-Sync/discussions> 提問；像是錯誤的，到 <https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Blender-Sync/issues> 回報。不要替他張貼。
+- 給人的步驟用工具列、按鈕或指令名稱說明，不要叫使用者執行 `ai.run`。
+- 只問問題時不修改檔案。可以用 `ai.status(doc)` 看目前的專案，用他自己的檔案舉例。
+
+使用者想學整個流程時：先問他想做什麼、做到哪裡，再一次教一個步驟，說明為什麼要做、做完會看到什麼。每一步確認他完成後再往下教。要實際操作時，照第 1 節先確認是副本，並讓使用者選擇自己做或由你做。

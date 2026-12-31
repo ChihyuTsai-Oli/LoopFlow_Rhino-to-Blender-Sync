@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import bpy
 
+from ... import ai
 from ...constants import PARENT_PANEL_ID
 
 
@@ -313,6 +314,7 @@ _CLASSES = (
 
 
 def register():
+    ai.guard(_CLASSES)
     for cls in _CLASSES:
         bpy.utils.register_class(cls)
 

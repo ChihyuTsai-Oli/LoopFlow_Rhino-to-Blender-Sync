@@ -326,5 +326,5 @@ def command_line_notice(command: str) -> str:
         "Run this Python 3 code in Rhino to read the instructions, then use ai.run:\n\n"
         "import runpy\n"
         "ai = runpy.run_path({1!r})[\"ai\"]\n"
-        "print(ai.guide())"
+        "print(ai.guide())  # English: ai.guide(language=\"en\")"
     ).format(command, str(_SRC / "rhino" / "ai_connect.py"))

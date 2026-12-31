@@ -41,6 +41,7 @@ E:\_GitHub\LoopFlow_Rhino-to-Blender-Sync\wip\src\rhino\entrypoints\
 - 上表指令除 `RBOpen` 外都可用 `ai.run`；`RBOpen` 由 `ai.status` 取代。開關型指令要明確指定 `auto`，不用切換。
 - 缺答案時不開視窗、不寫入，回傳 `needs_input` 與問題。不認得的答案名稱會被拒絕。
 - yak 指令開頭用 `CommandWindowCaptureEnabled` 判斷是不是 AI 經命令列執行；是就只印取得說明的程式碼。人按按鈕或打指令不受影響。
+- Blender 端由兩個外掛的 `ai.py` 負責：呼叫來源有 MCP 外掛就只印說明，經 `ai.run` 才執行。新增 operator 只要放進 `_CLASSES`，註冊時會自動加上。
 - 新增指令或答案時，`AI_GUIDE_TW.md` 與 `AI_GUIDE.md` 要一起改，`test_ai_entry.py` 會核對。
 
 ## 開發按鈕巨集（ScriptEditor，可直接貼上）

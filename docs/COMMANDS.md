@@ -31,6 +31,10 @@ Place Rhino light Points on child layers of `R2B_LT_Points`. Put lights in Blend
 
 **Box Projection** in the Shader Editor loads PBR textures with box mapping, without first creating UVs.
 
+## Working with AI
+
+An AI does not click these buttons. It runs the same features by following the included guide for AI. When an AI directly runs any `RB` command, or any Blender panel feature, through MCP, no window opens, your files are not touched, and it only gets that guide; anything you run yourself is not affected. You can also ask the AI how the commands on this page work. For setup and what to say, see [Working with AI](../README.md#working-with-ai).
+
 ---
 
 [LoopFlow R2B Navigation](./README.md) · [Overview](./USER_GUIDE.md) · Commands · [R2B ToolBox](./TOOLBOX.md)

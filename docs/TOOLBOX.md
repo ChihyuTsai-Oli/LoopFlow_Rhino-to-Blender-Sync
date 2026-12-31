@@ -28,6 +28,8 @@ After import, Octane material connections follow material names. Renaming a Blen
 
 You can export while the same USDZ is open in Octane. The new file is saved as `Name_waiting.usdz`; run `R2O_Update_Model.lua` from [LoopFlow R2O](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Octane-Sync) in Octane to switch to it. Without R2O, close the file in Octane and export again.
 
+An AI can also run these tools for you or explain how they work. See [Working with AI](../README.md#working-with-ai).
+
 ---
 
 [LoopFlow R2B Navigation](./README.md) · [Overview](./USER_GUIDE.md) · [Commands](./COMMANDS.md) · R2B ToolBox

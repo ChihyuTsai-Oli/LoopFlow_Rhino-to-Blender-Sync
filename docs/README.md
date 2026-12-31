@@ -7,6 +7,7 @@ This page is the **documentation entry** opened from Rhino `RBOpen` and Blender 
 | Document | Summary |
 |---|---|
 | [Overview](./USER_GUIDE.md) | How Rhino and Blender work together |
+| [Working with AI](../README.md#working-with-ai) | Let an AI answer questions or work for you |
 | [Commands](./COMMANDS.md) | Rhino commands and Blender panel functions |
 | [R2B ToolBox](./TOOLBOX.md) | Blender tools for export, naming, and grouping |
 | [Tutorials](https://www.youtube.com/playlist?list=PLiJmu8T_uzJJTnDl6HLSOFZ3DimkI9bV8) | Workflow videos |
@@ -22,6 +23,7 @@ This page is the **documentation entry** opened from Rhino `RBOpen` and Blender 
 | 文件 | 簡要說明 |
 |---|---|
 | [使用說明總覽](./USER_GUIDE_zh-TW.md) | Rhino 與 Blender 的配合流程 |
+| [可與 AI 協作](../README_zh-TW.md#可與-ai-協作) | 請 AI 回答問題或代為操作 |
 | [指令說明](./COMMANDS_zh-TW.md) | Rhino 指令與 Blender 面板功能 |
 | [R2B ToolBox](./TOOLBOX_zh-TW.md) | Blender 匯出、命名與群組工具 |
 | [教學影片](https://www.youtube.com/playlist?list=PLiJmu8T_uzJJTnDl6HLSOFZ3DimkI9bV8) | 工作流程影片 |

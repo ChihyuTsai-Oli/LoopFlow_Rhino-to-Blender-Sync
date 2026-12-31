@@ -34,11 +34,33 @@ You can also download the latest `.yak` from [Releases](https://github.com/Chihy
 
 [Overview](./docs/USER_GUIDE.md) · [Commands](./docs/COMMANDS.md) · [Tutorials](https://www.youtube.com/playlist?list=PLiJmu8T_uzJJTnDl6HLSOFZ3DimkI9bV8)
 
-## Using AI
+## Working with AI
 
-Give `Documents\LoopFlow\Rhino to Blender Sync\AI_GUIDE.md` to your AI and ask about features and concepts. An AI connected to Rhino and Blender through MCP can also send the model, camera and light positions for you. If something is missing, it asks you first. Use a copy of the project the first time.
+Starting with 3.2.0, an AI can run R2B features in Rhino 9 through MCP and answer questions. When it is also connected to Blender, it can update the model, camera, and light positions there for you.
 
-After installation, click any toolbar button once and the guide appears.
+- **Operating**: when information is missing, the AI asks you first. It does not open windows or decide for you
+- **Questions and lessons**: ask how a feature works or what to watch out for, or have the AI teach you step by step with your own file
+
+To get started:
+
+1. In Rhino 9, install McNeel's `Rhino-MCP-Platform` from `PackageManager`, then follow the [official instructions](https://mcneel.github.io/RhinoAI/) to connect your AI. To let the AI operate Blender, connect the MCP of Blender to the same AI as well.
+2. Open a copy of your project the first time, and run `MCPStart` in Rhino.
+3. Tell the AI:
+
+> Use MCP to run `RBOpen` in the Rhino I have open, get the LoopFlow R2B guide for AI, and follow it. Start by telling me the current project status. Do not change anything.
+
+If the AI is only connected to Blender, replace "run `RBOpen` in the Rhino I have open" with "run `bpy.ops.loopflow_r2b_dev.open_health()` in Blender".
+
+It does not have to be this one: whenever an AI directly runs any R2B command, or any Blender panel feature, it gets the guide first and your files are not touched. Your own work is not affected.
+
+If your AI cannot connect at all, give it `Documents\LoopFlow\Rhino to Blender Sync\AI_GUIDE.md` and you can still ask about features. If the file is missing, click any toolbar button once and it appears.
+
+You can then say:
+
+- "Update the `Model` layer in Blender and keep the materials I adjusted."
+- "What is the difference between Sync Models and Update Models?"
+- "I changed the model in Rhino. Why is Blender still the same?"
+- "I am new to R2B. Teach me, starting with sending my first model."
 
 ## System requirements
 

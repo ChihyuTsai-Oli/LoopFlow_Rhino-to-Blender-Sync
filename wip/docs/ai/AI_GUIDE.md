@@ -1,6 +1,6 @@
 # LoopFlow R2B: instructions for AI
 
-For an AI helping a user. You only need this file and an installed R2B, not the source code. With access to Rhino and Blender you can operate R2B directly. Without it, use sections 5 to 8 to answer questions and tell the user which button to press.
+For an AI helping a user. You only need this file and an installed R2B, not the source code. With access to Rhino and Blender you can operate R2B directly. Without it, use sections 5 to 9 to answer questions and tell the user which button to press.
 
 R2B sends models, the camera and light positions **one way**, from Rhino to Blender. The two programs are not connected directly. They share exchange files in `_LoopFlow_Config\loopflow_R2B\` next to the .3dm: Rhino writes, Blender reads. Every update therefore takes two steps: send in Rhino, then apply in Blender.
 
@@ -51,7 +51,7 @@ show(ai.status(doc))
 
 Example: `show(ai.run("RBModels", doc, layer="Model"))`
 
-**Do not run `RB…` commands from the Rhino command line.** Those are for people and open windows that wait for a click.
+**Do not run `RB…` commands on the Rhino command line** (for example `RunScript` or `run_command`). They are for people: `run_command` does not run them and only returns how to get this guide; `RunScript` opens windows that wait for clicks, and MCP stops responding. If the user asks you to run `RBOpen` to get the guide, you have already read it, so do not run it again.
 
 ### Reading the reply
 
@@ -66,27 +66,32 @@ R2B does not change Rhino objects and never saves for the user.
 
 ## 3. Working in Blender
 
-Everything in Blender is a normal operator. Use Blender's Python:
+Use Blender's Python. This `ai` belongs to the Blender add-on and is not the Rhino `ai` from section 2:
 
 ```python
 import bpy
-scene = bpy.context.scene
-scene.r2b_sync_folder = r"D:\Project"   # the folder of the .3dm, work_folder in status
-bpy.ops.loopflow_r2b_dev.update_models()
+from r2b_sync import ai          # with only ToolBox installed: from r2b_toolbox import ai
+bpy.context.scene.r2b_sync_folder = r"D:\Project"   # the folder of the .3dm, work_folder in the Rhino status
+result = ai.run("update_models")
+print(result)
 ```
 
-| Panel button | Operator | Purpose |
-|---|---|---|
-| Sync Models | `loopflow_r2b_dev.import_models()` | Import or update the main model and **reset materials of the same name** |
-| Update Models | `loopflow_r2b_dev.update_models()` | Update the main model and **keep adjusted materials of the same name** |
-| Import Objects | `loopflow_r2b_dev.import_objects(filepath=path)` | Add a file from `RBObjects`. The path is in the reply's `data` |
-| Camera Push Once | `loopflow_r2b_dev.camera_push()` | Apply the view once |
-| Camera Auto On / Off | `loopflow_r2b_dev.camera_auto_on()` / `camera_auto_off()` | Keep applying the view |
-| Sync Lights | `loopflow_r2b_dev.sync_lights()` | Apply the light points once |
-| Light Auto On / Off | `loopflow_r2b_dev.light_auto_on()` / `light_auto_off()` | Keep applying the light points |
+`ai.status()` only reads the current file and sync state, `ai.commands()` lists every feature and its answers, and `ai.guide(language="en")` is this guide.
 
-- Success returns `{'FINISHED'}`. Failure raises `RuntimeError` with the reason.
-- No `loopflow_r2b_dev` means the add-on is not installed or enabled in this Blender. See "Installing the add-ons" below.
+**Do not call `bpy.ops.loopflow_…` directly.** Those are for people clicking buttons. If you call one directly, it does not run and you only get this guide.
+
+| Panel button | How to run | Purpose |
+|---|---|---|
+| Sync Models | `ai.run("import_models")` | Import or update the main model and **reset materials of the same name** |
+| Update Models | `ai.run("update_models")` | Update the main model and **keep adjusted materials of the same name** |
+| Import Objects | `ai.run("import_objects", filepath=path)` | Add a file from `RBObjects`. The path is in the reply's `data` |
+| Camera Push Once | `ai.run("camera_push")` | Apply the view once |
+| Camera Auto On / Off | `ai.run("camera_auto_on")` / `ai.run("camera_auto_off")` | Keep applying the view |
+| Sync Lights | `ai.run("sync_lights")` | Apply the light points once |
+| Light Auto On / Off | `ai.run("light_auto_on")` / `ai.run("light_auto_off")` | Keep applying the light points |
+
+- Read `status` in the reply: `ok` means done, `failed` means not done and `message` gives the reason.
+- If `r2b_sync` cannot be imported, the add-on is not installed or enabled in this Blender. See "Installing the add-ons" below.
 - The camera is applied to the 3D viewport, not to a Camera object.
 - Sync or Update? Use Sync the first time and Update after that. Do not use Sync once materials have been adjusted.
 
@@ -110,17 +115,18 @@ Install again after R2B is updated. When replacing an older version, ask the use
 
 ### ToolBox
 
-ToolBox exports Blender collections as USDZ for Octane or other software. No `loopflow_toolbox` means it is not installed.
+ToolBox exports Blender collections as USDZ for Octane or other software. If `r2b_toolbox` cannot be imported, it is not installed.
 
 ```python
 import bpy
+from r2b_toolbox import ai
 folder = r"D:\Project\USD"
 for col in bpy.context.scene.collection.children:          # top-level collections only
     col.loopflow_toolbox_export_scene_selected = col.name in {"Seat", "Table"}
-bpy.ops.loopflow_toolbox.export_selected_scene_usd(directory=folder)
+print(ai.run("export_selected_scene_usd", directory=folder))
 ```
 
-| Export | Operator and checkbox property | Position |
+| Export | Feature name and checkbox property | Position |
 |---|---|---|
 | Export as Scene | `export_selected_scene_usd`, `loopflow_toolbox_export_scene_selected` | Kept as in Blender |
 | Export as Objects | `export_selected_usd`, `loopflow_toolbox_export_selected` | **Each** object without a parent moves to the origin |
@@ -194,3 +200,23 @@ bpy.ops.loopflow_toolbox.export_selected_scene_usd(directory=folder)
 - Do not edit the contents of the `R2B` collection.
 - If `RBCamera` or `RBLight` is still sending, ask the user whether to stop it before you finish.
 - If this guide does not cover something, say you are not sure. Do not guess.
+
+## 9. When the user asks how something works
+
+The user may ask about a feature, a concept, or what to watch out for, or ask you to teach them. Read the matching manual before you answer:
+
+- `ai.guide("overview", "en")`: the whole workflow and where files are
+- `ai.guide("commands", "en")`: what each command and Blender panel button does
+- `ai.guide("toolbox", "en")`: exporting and texture features in R2B ToolBox
+
+`ai.guide` reads them in both Rhino and Blender.
+
+When you answer:
+
+- Start with these manuals and this guide. They match the version the user has installed. Without access to either program, answer from this guide only.
+- If that is not enough, you may look at R2B on GitHub: <https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Blender-Sync>. The website describes the latest version, so if it differs from the installed manuals, follow the manuals, and tell the user when an answer comes from the website.
+- If nothing covers it, or you cannot go online, say you are not sure. Do not guess. Point the user to <https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Blender-Sync/discussions> for questions, or <https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Blender-Sync/issues> if it looks like a bug. Do not post for them.
+- Describe steps for people with toolbar buttons, panel buttons, or command names. Do not tell the user to run `ai.run`.
+- Do not modify files when the user is only asking. You may use `ai.status(doc)` to look at the current project and use it as the example.
+
+If the user wants to learn the whole workflow, first ask what they want to do and how far they have got. Then teach one step at a time: why it is needed and what they will see afterward. Check that each step is done before moving on. For hands-on practice, confirm it is a copy as in section 1, and let the user choose whether to do it themselves or have you do it.

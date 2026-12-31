@@ -34,11 +34,33 @@ Rhino 端裝一份 `.yak`（內含 Blender Sync zip）。跑正式指令後，zi
 
 [使用說明總覽](./docs/USER_GUIDE_zh-TW.md) · [指令說明](./docs/COMMANDS_zh-TW.md) · [教學影片](https://www.youtube.com/playlist?list=PLiJmu8T_uzJJTnDl6HLSOFZ3DimkI9bV8)
 
-## 透過 AI 使用
+## 可與 AI 協作
 
-把「文件\LoopFlow\Rhino to Blender Sync\AI_GUIDE_TW.md」交給你的 AI，就能詢問功能與觀念。AI 若能透過 MCP 連到 Rhino 與 Blender，也可以直接替你送出模型、相機與燈光位置。缺少資料時，AI 會先問你，不會自行決定。第一次請用專案副本。
+從 3.2.0 起，AI 可以透過 MCP 在 Rhino 9 執行 R2B 的功能，也能回答問題。連上 Blender 後，AI 還能替你把模型、相機與燈光位置更新到 Blender。
 
-安裝後先按一次工具列的任一按鈕，說明檔就會出現。
+- **操作**：缺少資料時 AI 會先問你，不會跳出視窗，也不會自行決定
+- **問答與教學**：直接問功能怎麼用、要注意什麼，或請 AI 用你的檔案一步一步教
+
+開始使用：
+
+1. 在 Rhino 9 的 `PackageManager` 安裝 McNeel 的 `Rhino-MCP-Platform`，依 [官方說明](https://mcneel.github.io/RhinoAI/) 連上你使用的 AI。要讓 AI 操作 Blender，也把 Blender 的 MCP 連上同一個 AI
+2. 第一次請開啟專案副本，在 Rhino 執行 `MCPStart`
+3. 對 AI 說：
+
+> 請用 MCP 在我開著的 Rhino 執行 `RBOpen`，取得 LoopFlow R2B 的 AI 操作說明並照著做。先告訴我目前的專案狀態，不要修改任何東西。
+
+只連上 Blender 時，把這句的「Rhino 執行 `RBOpen`」改成「Blender 執行 `bpy.ops.loopflow_r2b_dev.open_health()`」。
+
+不限這一個：AI 直接執行任何 R2B 指令，或任一個 Blender 面板功能，都會先拿到說明，不會動到檔案。你自己操作時不受影響。
+
+AI 不能連線時，把「文件\LoopFlow\Rhino to Blender Sync\AI_GUIDE_TW.md」交給它，也能問功能。檔案不在時，按一次工具列的任一按鈕就會出現。
+
+接著可以說：
+
+- 「把 `Model` 圖層更新到 Blender，保留我調好的材質」
+- 「Sync Models 和 Update Models 差在哪裡？」
+- 「我在 Rhino 改了模型，為什麼 Blender 沒有變？」
+- 「我第一次用 R2B，請從送出第一個模型開始教我」
 
 ## 系統需求
 

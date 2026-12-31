@@ -14,7 +14,7 @@ Rhino 把模型、相機與燈光位置單向送到 Blender。各功能可以分
 
 Blender 的同步面板在 3D 視窗 **LoopFlow** 分頁。著色用的 Box Projection 在 Shader Editor；[R2B ToolBox](./TOOLBOX_zh-TW.md) 是另一個 add-on，隨 R2B 一起安裝。
 
-想用問答方式了解功能，或請 AI 代為操作，把「文件\LoopFlow\Rhino to Blender Sync\AI_GUIDE_TW.md」交給 AI。
+想用問答方式了解功能，或請 AI 代為操作，見 [可與 AI 協作](../README_zh-TW.md#可與-ai-協作)。
 
 ---
 

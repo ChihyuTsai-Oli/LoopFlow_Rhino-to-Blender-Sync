@@ -2,7 +2,7 @@
 
 ## [3.2.0] - 2026-12-31
 
-可以請 AI 協助使用 R2B。把「文件\LoopFlow\Rhino to Blender Sync\AI_GUIDE_TW.md」交給 AI，就能詢問功能；AI 若能連到 Rhino 與 Blender，也可以直接替你送出模型、相機與燈光位置。缺少資料時，AI 會先問你。
+可以請 AI 協助使用 R2B。AI 透過 MCP 連上 Rhino 或 Blender，執行任何 R2B 功能都會先取得操作說明，之後可以回答問題、教你使用，或替你送出模型、相機與燈光位置（更新到 Blender 時，也要連上 Blender）。缺少資料時，AI 會先問你。連線方式與提示句見 README 的「可與 AI 協作」。
 
 R2B ToolBox 更新為 `1.3.0`，並改為隨 R2B 一起安裝。`r2b_sync.zip` 內含 **Rhino to Blender Sync** 與 **R2B ToolBox**，在 Add-ons 清單各自啟用。只要 ToolBox 時，另有 `r2b_toolbox.zip`。
 
@@ -12,7 +12,7 @@ Octane 開著同一份 USDZ 時，ToolBox 也可以匯出。新檔先存成 `名
 
 更新後請完全關閉再開 Rhino，執行一次 `RBOpen`，再到 Blender 重新安裝 `r2b_sync.zip` 並重開 Blender。電腦上有多個 Blender 時，每個版本各裝一次。Rhino 8 可以安裝，但不再測試。
 
-An AI can now help you use R2B. Give `Documents\LoopFlow\Rhino to Blender Sync\AI_GUIDE.md` to your AI to ask about features. If the AI can connect to Rhino and Blender, it can also send the model, camera, and light positions for you. It asks you first when information is missing.
+An AI can now help you use R2B. When it connects to Rhino or Blender through MCP and runs any R2B feature, it gets its guide first, and can then answer questions, teach you, or send the model, camera, and light positions for you (connect Blender as well to update it there). It asks you first when information is missing. For setup and what to say, see "Working with AI" in the README.
 
 R2B ToolBox is updated to `1.3.0` and now installs together with R2B. `r2b_sync.zip` contains both **Rhino to Blender Sync** and **R2B ToolBox**; enable each one in the Add-ons list. For ToolBox alone, use `r2b_toolbox.zip`.
 
