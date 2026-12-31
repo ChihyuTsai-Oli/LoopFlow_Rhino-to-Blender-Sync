@@ -36,14 +36,14 @@ class UserAssetsTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             templates = Path(tmp) / "pkg" / "templates"
             (templates / "help").mkdir(parents=True)
-            for name in ("r2b_sync.zip", "AI_GUIDE.md", "AI_GUIDE_TW.md", "help/COMMANDS.md"):
+            for name in ("r2b_sync.zip", "r2b_toolbox.zip", "AI_GUIDE.md", "AI_GUIDE_TW.md", "help/COMMANDS.md"):
                 (templates / name).write_text("x", encoding="utf-8")
             dest = Path(tmp) / "out"
             src_root = Path(tmp) / "pkg" / "libs" / "x" / "src"
             self.assertTrue(sync_user_assets(src_root=src_root, dest=dest, open_folder=False))
             self.assertEqual(
                 sorted(path.name for path in dest.iterdir()),
-                ["AI_GUIDE.md", "AI_GUIDE_TW.md", "r2b_sync.zip"],
+                ["AI_GUIDE.md", "AI_GUIDE_TW.md", "r2b_sync.zip", "r2b_toolbox.zip"],
             )
 
     def test_sync_copies_zip_and_skips_same_stamp(self):

@@ -86,13 +86,31 @@ bpy.ops.loopflow_r2b_dev.update_models()
 | Light Auto On／Off | `loopflow_r2b_dev.light_auto_on()`／`light_auto_off()` | 持續套用燈光點位 |
 
 - 成功回傳 `{'FINISHED'}`；失敗會丟出 `RuntimeError`，內容就是原因。
-- 沒有 `loopflow_r2b_dev`＝外掛還沒安裝或啟用。請使用者從 Edit → Preferences → Add-ons → Install from Disk 安裝「文件\LoopFlow\Rhino to Blender Sync\r2b_sync.zip」。
+- 沒有 `loopflow_r2b_dev`＝這個 Blender 還沒安裝或啟用外掛，見下方「安裝外掛」。
 - 相機套用在 3D 視窗，不會改場景裡的 Camera 物件。
 - 不確定要用 Sync 還是 Update 時：第一次匯入用 Sync，之後用 Update。材質已經調過就不要用 Sync。
 
-### 選配的 ToolBox
+### 安裝外掛
 
-ToolBox 是另一個外掛，把 Blender 的 Collection 匯出成 USDZ 給 Octane 或其他軟體。沒有 `loopflow_toolbox` 就是沒安裝，下載位置見 `ai.guide("toolbox")`。
+「文件\LoopFlow\Rhino to Blender Sync」的 `r2b_sync.zip` 一次裝好同步外掛與 ToolBox；`r2b_toolbox.zip` 只有 ToolBox，供單獨安裝。
+
+- 每個 Blender 版本要各裝一次。電腦上有多個 Blender 時，先問使用者用哪一個，並在那一個裡面安裝。需要 5.2.1 以上。
+- 使用者自己裝：Edit → Preferences → Add-ons → Install from Disk，選 `r2b_sync.zip`，再啟用 **Rhino to Blender Sync** 與 **R2B ToolBox**。
+- 由你代裝：先得到使用者同意，再執行下面這段。它會裝進目前連線的這個 Blender。
+
+```python
+import bpy, os
+if bpy.app.version < (5, 2, 1): raise RuntimeError("Needs Blender 5.2.1 or later")
+path = os.path.expanduser(r"~\Documents\LoopFlow\Rhino to Blender Sync\r2b_sync.zip")
+bpy.ops.preferences.addon_install(filepath=path, overwrite=True)
+for name in ("r2b_sync", "r2b_toolbox"): bpy.ops.preferences.addon_enable(module=name)
+```
+
+R2B 更新後要重裝一次。取代舊版時，請使用者存檔並重開 Blender，新版才會完整生效。
+
+### ToolBox
+
+ToolBox 把 Blender 的 Collection 匯出成 USDZ 給 Octane 或其他軟體。沒有 `loopflow_toolbox` 就是沒安裝。
 
 ```python
 import bpy
@@ -113,6 +131,7 @@ bpy.ops.loopflow_toolbox.export_selected_scene_usd(directory=folder)
 - 檔名就是 Collection 名稱。先更新過參照再建高模時，`R2B` 裡已經有同名的 Collection，Blender 會把新的改成 `Stool.001`，檔名就對不上。用 `collection.rename("Stool", mode="ALWAYS")` 把名稱讓給高模，之後更新參照也不會再改變。
 - 高模放在原點製作。原點對應 Rhino 裡 Block 的插入點，或點的位置。方向與 Rhino 的 X、Y、Z 相同，高模的方向要和 Block 定義本身一致（還沒旋轉時的樣子），不是照場景裡已旋轉的參照。尺寸從 Rhino 的 Block 定義量，換算成公尺。
 - Octane 正在使用同一份檔案時，新檔會存成 `名稱_waiting.usdz`。到 Octane 執行 LoopFlow R2O 的 `R2O_Model.lua` 就會換上。
+- Octane 的材質接口跟 Blender 的材質名稱走。更新高模時保持材質名稱不變，接線才會保留。
 - 執行後看資料夾裡的檔案時間，確認匯出了哪些檔案。
 
 ## 4. 常見流程

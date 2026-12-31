@@ -26,7 +26,9 @@ Full command notes: [LoopFlow R2B Navigation](./docs/README.md).
 
 ## Quick start
 
-Install **loopflow Rhino to Blender Sync** through `PackageManager` in Rhino 8 or 9, restart Rhino, and run `RBOpen` once. In Blender, use **Edit → Preferences → Add-ons → Install from Disk** to install the zip in Documents\LoopFlow\Rhino to Blender Sync, then enable **Rhino to Blender Sync**.
+Install **loopflow Rhino to Blender Sync** through `PackageManager` in Rhino 9, restart Rhino, and run `RBOpen` once. In Blender, use **Edit → Preferences → Add-ons → Install from Disk** to install `r2b_sync.zip` from Documents\LoopFlow\Rhino to Blender Sync, then enable **Rhino to Blender Sync** and **R2B ToolBox**.
+
+If you have several Blender versions, install it inside the one you use (5.2.1 or later), once per version. After updating R2B, install this zip again in Blender and restart Blender.
 
 You can also download the latest `.yak` from [Releases](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Blender-Sync/releases/latest) and install from file.
 
@@ -40,7 +42,7 @@ After installation, click any toolbar button once and the guide appears.
 
 ## System requirements
 
-- **Rhino 8 and Rhino 9** (Windows). Both install the same package. `rh8_0` in the filename is the package tag; Rhino 9 installs this file too.
+- **Rhino 9** (Windows). Rhino 8 can install the same package but is no longer tested; report problems in Issues. `rh8_0` in the filename is the package tag; Rhino 9 installs this file too.
 - **Blender 5.2.1** (development target)
 
 This page supports Windows only. For macOS, see the [Mac version by Ruslan F](https://github.com/guzel-hairdressers/LoopFlow-Mac-Port).
@@ -67,7 +69,7 @@ Response times vary with project workload.
 - [LoopFlow｜Rhino to Octane Sync](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Octane-Sync)
 - [LoopFlow｜Rhino to MEP Sync](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-MEP-Sync)
 - [LoopFlow｜R2X Toolbar](https://github.com/ChihyuTsai-Oli/LoopFlow_R2X)
-- [R2B ToolBox](./docs/TOOLBOX.md) (optional Blender tools; docs and download on that page)
+- [R2B ToolBox](./docs/TOOLBOX.md) (Blender tools for export and organizing, installed with R2B)
 
 ## License and credits
 

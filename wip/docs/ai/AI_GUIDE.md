@@ -86,13 +86,31 @@ bpy.ops.loopflow_r2b_dev.update_models()
 | Light Auto On / Off | `loopflow_r2b_dev.light_auto_on()` / `light_auto_off()` | Keep applying the light points |
 
 - Success returns `{'FINISHED'}`. Failure raises `RuntimeError` with the reason.
-- No `loopflow_r2b_dev` means the add-on is not installed or enabled. Ask the user to install `Documents\LoopFlow\Rhino to Blender Sync\r2b_sync.zip` with Edit → Preferences → Add-ons → Install from Disk.
+- No `loopflow_r2b_dev` means the add-on is not installed or enabled in this Blender. See "Installing the add-ons" below.
 - The camera is applied to the 3D viewport, not to a Camera object.
 - Sync or Update? Use Sync the first time and Update after that. Do not use Sync once materials have been adjusted.
 
-### Optional ToolBox
+### Installing the add-ons
 
-ToolBox is a separate add-on that exports Blender collections as USDZ for Octane or other software. No `loopflow_toolbox` means it is not installed. See `ai.guide("toolbox", "en")` for the download.
+`r2b_sync.zip` in `Documents\LoopFlow\Rhino to Blender Sync` installs the sync add-on and ToolBox together. `r2b_toolbox.zip` contains only ToolBox.
+
+- Each Blender version needs its own installation. If there are several, ask the user which one they use and install it inside that one. Blender 5.2.1 or later is required.
+- By the user: Edit → Preferences → Add-ons → Install from Disk, choose `r2b_sync.zip`, then enable **Rhino to Blender Sync** and **R2B ToolBox**.
+- By you: get the user's consent, then run this. It installs into the Blender you are connected to.
+
+```python
+import bpy, os
+if bpy.app.version < (5, 2, 1): raise RuntimeError("Needs Blender 5.2.1 or later")
+path = os.path.expanduser(r"~\Documents\LoopFlow\Rhino to Blender Sync\r2b_sync.zip")
+bpy.ops.preferences.addon_install(filepath=path, overwrite=True)
+for name in ("r2b_sync", "r2b_toolbox"): bpy.ops.preferences.addon_enable(module=name)
+```
+
+Install again after R2B is updated. When replacing an older version, ask the user to save and restart Blender so the new version takes full effect.
+
+### ToolBox
+
+ToolBox exports Blender collections as USDZ for Octane or other software. No `loopflow_toolbox` means it is not installed.
 
 ```python
 import bpy
@@ -113,6 +131,7 @@ bpy.ops.loopflow_toolbox.export_selected_scene_usd(directory=folder)
 - The file is named after the collection. If the reference was updated before the detailed model was created, `R2B` already has a collection of that name, so Blender names the new one `Stool.001` and the file no longer matches. Use `collection.rename("Stool", mode="ALWAYS")` to give the name to the detailed model. Later updates of the reference will not change it.
 - Build the detailed model at the origin. The origin matches the insertion point of the Rhino block, or the point itself. Axes are the same as in Rhino. Match the direction of the block definition before rotation, not the rotated references in the scene. Measure sizes from the block definition in Rhino and convert them to meters.
 - If Octane is using the file, the new one is kept as `Name_waiting.usdz`. Run `R2O_Model.lua` from LoopFlow R2O in Octane to switch.
+- Material inputs in Octane follow the Blender material names. Keep the names when you update a detailed model and its connections stay.
 - Check file times in the folder afterwards to confirm what was exported.
 
 ## 4. Common workflows

@@ -147,7 +147,14 @@ class TwoProductsTests(unittest.TestCase):
         import sys
         import tempfile
 
-        saved_modules, saved_path = dict(sys.modules), list(sys.path)
+        def own_modules():
+            return {
+                name: module
+                for name, module in sys.modules.items()
+                if name.split(".")[0] in ("rhino", "foundation")
+            }
+
+        saved_modules, saved_path = own_modules(), list(sys.path)
         source = WIP / "src" / "rhino"
         with tempfile.TemporaryDirectory() as tmp:
             try:
@@ -176,7 +183,7 @@ class TwoProductsTests(unittest.TestCase):
                     self.assertEqual(products[name].status(), name)
                     self.assertEqual(products[name].run(), name)
             finally:
-                for name in set(sys.modules) - set(saved_modules):
+                for name in own_modules():
                     del sys.modules[name]
                 sys.modules.update(saved_modules)
                 sys.path[:] = saved_path

@@ -10,4 +10,4 @@ Install from Rhino's Package Manager (search **loopflow Rhino to Blender Sync**)
 
 Do not mix old 2.x toolbars, packages, or the Blender add-on with this version in the same project.
 
-Requirements: Rhino 8 (Windows 10/11), Blender 5.2.1 (development target). UI: English. Documentation: English / Traditional Chinese.
+Requirements: Rhino 9 (Windows 10/11; Rhino 8 can install the same package but is no longer tested), Blender 5.2.1 (development target). UI: English. Documentation: English / Traditional Chinese.

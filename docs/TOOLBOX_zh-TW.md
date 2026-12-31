@@ -2,7 +2,11 @@
 
 [English](./TOOLBOX.md)
 
-選配的 Blender add-on，與 R2B 同步分開安裝。在 [ToolBox 1.2.0 Release](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Blender-Sync/releases/tag/toolbox-1.2.0) 下載 `r2b_toolbox-1.2.0.zip`，以 **Edit → Preferences → Add-ons → Install from Disk** 安裝並啟用 **R2B ToolBox**。不要用 Get Extensions。工具位於 3D 視窗 **LoopFlow → ToolBox**；請在 **Object Mode** 操作。
+Blender 的匯出與整理工具。安裝 R2B 的 `r2b_sync.zip` 時會一起裝好，在 Add-ons 清單啟用 **R2B ToolBox** 即可。
+
+只要 ToolBox 時，可以手動安裝「文件\LoopFlow\Rhino to Blender Sync」裡的 `r2b_toolbox.zip`；沒有安裝 R2B 的電腦，在 [ToolBox 1.2.0 Release](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Blender-Sync/releases/tag/toolbox-1.2.0) 下載 `r2b_toolbox-1.2.0.zip`。用 **Edit → Preferences → Add-ons → Install from Disk** 安裝，不要用 Get Extensions。電腦上有多個 Blender 時，在要使用的那一個（5.2.1 以上）裡安裝。
+
+工具位於 3D 視窗 **LoopFlow → ToolBox**；請在 **Object Mode** 操作。
 
 | 工具 | 用途 |
 |---|---|

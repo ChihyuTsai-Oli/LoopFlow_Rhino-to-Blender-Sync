@@ -10,4 +10,4 @@ Rhino to Blender Sync 把 Rhino 8 的模型、相機與燈光點位，單向同�
 
 不要把舊版 2.x 的工具列、套件或 Blender add-on 與本版混在同一專案。
 
-系統需求：Rhino 8（Windows 10/11）、Blender 5.2.1（開發環境）。介面：English。說明文件：English / Traditional Chinese。
+系統需求：Rhino 9（Windows 10/11；Rhino 8 可安裝同一份套件，但不再測試）、Blender 5.2.1（開發環境）。介面：English。說明文件：English / Traditional Chinese。

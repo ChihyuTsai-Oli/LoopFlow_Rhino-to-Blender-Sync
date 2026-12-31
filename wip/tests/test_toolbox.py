@@ -174,10 +174,10 @@ class ToolboxAddonTests(unittest.TestCase):
     def test_addon_compiles(self):
         self.assertTrue(compileall.compile_dir(str(ADDON), quiet=1))
 
-    def test_not_in_yak_build(self):
+    def test_yak_build_ships_toolbox_with_sync_and_alone(self):
         text = YAK_BUILD.read_text(encoding="utf-8")
-        self.assertNotIn("r2b_toolbox", text)
-        self.assertNotIn("ToolBox", text)
+        self.assertIn('Join-Path $ZipTmp "r2b_toolbox"', text)
+        self.assertIn('Join-Path $Templates "r2b_toolbox.zip"', text)
         self.assertIn("r2b_sync.zip", text)
 
     def test_pack_and_link_scripts(self):

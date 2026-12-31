@@ -2,7 +2,11 @@
 
 [繁體中文](./TOOLBOX_zh-TW.md)
 
-An optional Blender add-on installed separately from R2B Sync. Download `r2b_toolbox-1.2.0.zip` from the [ToolBox 1.2.0 release](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Blender-Sync/releases/tag/toolbox-1.2.0), install it through **Edit → Preferences → Add-ons → Install from Disk**, and enable **R2B ToolBox**. Do **not** use Get Extensions. Find it under **LoopFlow → ToolBox** in the 3D View. Use **Object Mode**.
+Blender tools for export and organizing. They are installed together with `r2b_sync.zip` from R2B; just enable **R2B ToolBox** in the Add-ons list.
+
+For ToolBox alone, install `r2b_toolbox.zip` from Documents\LoopFlow\Rhino to Blender Sync. On a computer without R2B, download `r2b_toolbox-1.2.0.zip` from the [ToolBox 1.2.0 release](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Blender-Sync/releases/tag/toolbox-1.2.0). Install with **Edit → Preferences → Add-ons → Install from Disk**. Do **not** use Get Extensions. If you have several Blender versions, install it inside the one you use (5.2.1 or later).
+
+Find it under **LoopFlow → ToolBox** in the 3D View. Use **Object Mode**.
 
 | Tool | Purpose |
 |---|---|

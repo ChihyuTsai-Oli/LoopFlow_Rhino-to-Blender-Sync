@@ -26,7 +26,9 @@ Rhino 端裝一份 `.yak`（內含 Blender Sync zip）。跑正式指令後，zi
 
 ## 快速開始
 
-在 Rhino 8／9 的 `PackageManager` 安裝 **loopflow Rhino to Blender Sync**，重新開啟 Rhino，執行一次 `RBOpen`。在 Blender 的 **Edit → Preferences → Add-ons → Install from Disk** 安裝「文件\LoopFlow\Rhino to Blender Sync」中的 zip，並啟用 **Rhino to Blender Sync**。
+在 Rhino 9 的 `PackageManager` 安裝 **loopflow Rhino to Blender Sync**，重新開啟 Rhino，執行一次 `RBOpen`。在 Blender 的 **Edit → Preferences → Add-ons → Install from Disk** 安裝「文件\LoopFlow\Rhino to Blender Sync」中的 `r2b_sync.zip`，並啟用 **Rhino to Blender Sync** 與 **R2B ToolBox**。
+
+電腦上有多個 Blender 時，請在要使用的那一個（5.2.1 以上）裡安裝；每個版本各裝一次。更新 R2B 後也要在 Blender 重新安裝一次這個 zip，再重開 Blender。
 
 也可從 [Releases](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Blender-Sync/releases/latest) 下載最新的 `.yak`，在 Package Manager 選擇從檔案安裝。
 
@@ -40,7 +42,7 @@ Rhino 端裝一份 `.yak`（內含 Blender Sync zip）。跑正式指令後，zi
 
 ## 系統需求
 
-- **Rhino 8 與 Rhino 9**（Windows）。兩邊安裝同一份套件。檔名裡的 `rh8_0` 是套件標記，Rhino 9 也裝這個檔。
+- **Rhino 9**（Windows）。Rhino 8 可以安裝同一份套件，但不再測試；遇到問題請到 Issues 回報。檔名裡的 `rh8_0` 是套件標記，Rhino 9 也裝這個檔。
 - **Blender 5.2.1**（開發環境）
 
 本頁只支援 Windows。若需要 macOS，歡迎參閱 [Ruslan F 建立的 Mac 版本](https://github.com/guzel-hairdressers/LoopFlow-Mac-Port)。
@@ -67,7 +69,7 @@ LoopFlow 是由建築及室內設計師從實際工作中發展的單人專案�
 - [LoopFlow｜Rhino to Octane Sync](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Octane-Sync/blob/main/README_zh-TW.md)
 - [LoopFlow｜Rhino to MEP Sync](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-MEP-Sync/blob/main/README_zh-TW.md)
 - [LoopFlow｜R2X Toolbar](https://github.com/ChihyuTsai-Oli/LoopFlow_R2X/blob/main/README_zh-TW.md)
-- [R2B ToolBox](./docs/TOOLBOX_zh-TW.md)（選配 Blender 工具；說明與下載在該頁）
+- [R2B ToolBox](./docs/TOOLBOX_zh-TW.md)（Blender 匯出與整理工具，隨 R2B 一起安裝）
 
 ## 授權與致謝
 

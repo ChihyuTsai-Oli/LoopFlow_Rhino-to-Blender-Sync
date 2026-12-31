@@ -109,12 +109,30 @@ if ($LASTEXITCODE -ge 8) {
     throw "robocopy foundation failed: $LASTEXITCODE"
 }
 $LASTEXITCODE = 0
+# ToolBox goes into the same zip, so one Install from Disk adds both add-ons.
+$ToolBoxSrc = Join-Path $RepoRoot "wip\src\blender\r2b_toolbox"
+if (-not (Test-Path -LiteralPath $ToolBoxSrc)) {
+    throw "Missing ToolBox add-on: $ToolBoxSrc"
+}
+$ToolBoxInner = Join-Path $ZipTmp "r2b_toolbox"
+& robocopy $ToolBoxSrc $ToolBoxInner /E /XD __pycache__ /XF *.pyc blender_manifest.toml /NFL /NDL /NJH /NJS /nc /ns | Out-Null
+if ($LASTEXITCODE -ge 8) {
+    throw "robocopy ToolBox failed: $LASTEXITCODE"
+}
+$LASTEXITCODE = 0
 $ZipOut = Join-Path $Templates "r2b_sync.zip"
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 if (Test-Path -LiteralPath $ZipOut) {
     Remove-Item -LiteralPath $ZipOut -Force
 }
 [System.IO.Compression.ZipFile]::CreateFromDirectory($ZipTmp, $ZipOut)
+# Separate copy for users who want only ToolBox.
+$ToolBoxZip = Join-Path $Templates "r2b_toolbox.zip"
+if (Test-Path -LiteralPath $ToolBoxZip) {
+    Remove-Item -LiteralPath $ToolBoxZip -Force
+}
+[System.IO.Compression.ZipFile]::CreateFromDirectory(
+    $ToolBoxInner, $ToolBoxZip, [System.IO.Compression.CompressionLevel]::Optimal, $true)
 $ManifestPath = Join-Path $Spike "manifest.yml"
 $ManifestText = Get-Content -LiteralPath $ManifestPath -Raw
 if ($ManifestText -notmatch '(?m)^version:\s*(\S+)') {
@@ -125,7 +143,7 @@ if ([string]::IsNullOrWhiteSpace($YakVersion)) {
     throw "manifest.yml version is empty"
 }
 Set-Content -LiteralPath (Join-Path $Templates ".loopflow_yak_version") -Value $YakVersion -Encoding ascii -NoNewline
-Write-Host "Staged Blender add-on zip"
+Write-Host "Staged Blender add-on zips"
 
 # AI guides and public help. ai.guide() reads them from templates.
 $Guides = Get-ChildItem -LiteralPath (Join-Path $RepoRoot "wip\docs\ai") -Filter "AI_GUIDE*.md" -File
