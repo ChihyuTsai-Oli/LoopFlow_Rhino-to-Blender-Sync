@@ -19,6 +19,13 @@ if (-not (Test-Path -LiteralPath $RhinoCode)) {
     exit 1
 }
 
+# Running the add-on from the repo unpacks rhino3dm here. Do not ship that cache.
+$VendorCache = Join-Path $RepoRoot "wip\src\blender\r2b_sync\import_3dm\_vendor"
+if (Test-Path -LiteralPath $VendorCache) {
+    Remove-Item -LiteralPath $VendorCache -Recurse -Force
+    Write-Host "Removed rhino3dm cache"
+}
+
 Write-Host "Building $Rhproj"
 & $RhinoCode project build $Rhproj
 if ($LASTEXITCODE -ne 0) {
@@ -130,6 +137,21 @@ $Help = Join-Path $Templates "help"
 New-Item -ItemType Directory -Force -Path $Help | Out-Null
 Get-ChildItem -LiteralPath (Join-Path $RepoRoot "docs") -Filter "*.md" -File | Copy-Item -Destination $Help -Force
 Write-Host "Staged AI guides and help"
+
+# Plain copy of the product code. Rhino unpacks libs only after the first command runs,
+# so an AI could not connect right after installation without this.
+$Lib = Join-Path $Stage "lib"
+foreach ($Part in @("foundation", "rhino")) {
+    & robocopy (Join-Path $RepoRoot "wip\src\$Part") (Join-Path $Lib $Part) /E /XD __pycache__ /XF *.pyc /NFL /NDL /NJH /NJS /nc /ns | Out-Null
+    if ($LASTEXITCODE -ge 8) {
+        throw "robocopy lib\$Part failed: $LASTEXITCODE"
+    }
+}
+$LASTEXITCODE = 0
+if (-not (Test-Path -LiteralPath (Join-Path $Lib "rhino\ai_connect.py"))) {
+    throw "Missing AI entry in lib"
+}
+Write-Host "Staged lib"
 
 if (-not (Test-Path -LiteralPath $Yak)) {
     Write-Host "yak.exe not found: $Yak"

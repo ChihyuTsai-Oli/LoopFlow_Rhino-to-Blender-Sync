@@ -218,9 +218,9 @@ def _run():
             import rhinoscriptsyntax as rs  # type: ignore
 
             rs.MessageBox(
-                "Could not copy LoopFlow files to Documents\\\\LoopFlow\\\\Rhino to Blender Sync.\\n\\n"
+                "Could not copy LoopFlow files to Documents\\LoopFlow\\Rhino to Blender Sync.\n\n"
                 "Use the Package Manager toolbar (! _RBOpen / ! _RBModels / …), "
-                "not a Script Editor or Git button.\\n"
+                "not a Script Editor or Git button.\n"
                 "Confirm the package is installed, quit Rhino fully, and reopen.",
                 title=_CMD,
             )
@@ -239,7 +239,11 @@ def _run():
         err = traceback.format_exc()
         print(err)
         try:
+            import Rhino  # type: ignore
             import rhinoscriptsyntax as rs  # type: ignore
+
+            if Rhino.RhinoApp.CommandWindowCaptureEnabled:
+                return  # AI 執行：錯誤已印出，開視窗會讓它停住
 
             rs.MessageBox(err[-1500:], title=_CMD)
         except Exception:

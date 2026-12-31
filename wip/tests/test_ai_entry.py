@@ -103,6 +103,23 @@ class GuideTests(unittest.TestCase):
 
 
 class CommandLineTests(unittest.TestCase):
+    def test_guide_connects_to_the_lib_folder_the_build_ships(self):
+        """Rhino 執行過指令才會解開 libs，所以說明不能依賴它。"""
+        build = (WIP / "packaging" / "g02-spike" / "build.ps1").read_text(encoding="utf-8")
+        self.assertIn('Join-Path $Stage "lib"', build)
+        for name in ("AI_GUIDE_TW.md", "AI_GUIDE.md"):
+            guide = (WIP / "docs" / "ai" / name).read_text(encoding="utf-8")
+            self.assertIn('version, "lib", "rhino", "ai_connect.py"', guide)
+            self.assertNotIn('"libs"', guide)
+
+    def test_packaged_commands_open_no_error_window_for_ai(self):
+        for path in sorted((WIP / "packaging" / "g02-spike" / "commands").glob("*.py")):
+            text = path.read_text(encoding="utf-8")
+            handler = text[text.index("err = traceback.format_exc()"):]
+            self.assertLess(
+                handler.index("CommandWindowCaptureEnabled"), handler.index("MessageBox"), path.name
+            )
+
     def test_every_packaged_command_stops_for_ai_before_running(self):
         folder = WIP / "packaging" / "g02-spike" / "commands"
         files = sorted(folder.glob("RB*.py"))

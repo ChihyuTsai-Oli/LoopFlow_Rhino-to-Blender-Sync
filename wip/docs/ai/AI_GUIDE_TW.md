@@ -17,14 +17,14 @@ R2B 把 Rhino 的模型、相機與燈光位置**單向**送到 Blender。兩邊
 在 Rhino 的 Python 3 執行。每次都帶上這一段，換版本後不用修改：
 
 ```python
-import glob, json, os, runpy
+import json, os, runpy
 import Rhino
 doc = globals().get("__rhino_doc__") or Rhino.RhinoDoc.ActiveDoc
 root = os.path.join(os.environ["APPDATA"], "McNeel", "Rhinoceros", "packages",
                     "{}.0".format(Rhino.RhinoApp.ExeVersion), "loopflow-rhino-to-blender-sync")
 with open(os.path.join(root, "manifest.txt"), encoding="utf-8-sig") as f:
     version = f.read().strip()
-ai = runpy.run_path(glob.glob(os.path.join(root, version, "libs", "*", "src", "rhino", "ai_connect.py"))[0])["ai"]
+ai = runpy.run_path(os.path.join(root, version, "lib", "rhino", "ai_connect.py"))["ai"]
 
 def show(value):
     print(json.dumps(value, ensure_ascii=False, indent=1))
