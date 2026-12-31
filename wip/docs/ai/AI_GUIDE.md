@@ -130,7 +130,7 @@ bpy.ops.loopflow_toolbox.export_selected_scene_usd(directory=folder)
 - Names keep letters, digits and underscores. Everything else becomes `_`.
 - The file is named after the collection. If the reference was updated before the detailed model was created, `R2B` already has a collection of that name, so Blender names the new one `Stool.001` and the file no longer matches. Use `collection.rename("Stool", mode="ALWAYS")` to give the name to the detailed model. Later updates of the reference will not change it.
 - Build the detailed model at the origin. The origin matches the insertion point of the Rhino block, or the point itself. Axes are the same as in Rhino. Match the direction of the block definition before rotation, not the rotated references in the scene. Measure sizes from the block definition in Rhino and convert them to meters.
-- If Octane is using the file, the new one is kept as `Name_waiting.usdz`. Run `R2O_Model.lua` from LoopFlow R2O in Octane to switch.
+- If Octane is using the file, the new one is kept as `Name_waiting.usdz`. Run `R2O_Update_Model.lua` from LoopFlow R2O in Octane to switch.
 - Material inputs in Octane follow the Blender material names. Keep the names when you update a detailed model and its connections stay.
 - Check file times in the folder afterwards to confirm what was exported.
 
@@ -150,7 +150,7 @@ bpy.ops.loopflow_toolbox.export_selected_scene_usd(directory=folder)
 3. Rhino `RBLightPush` → Blender Sync Lights.
 
 **All three programs** (needs [LoopFlow R2O](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Octane-Sync)):
-- Change a detailed model: edit in Blender → export with ToolBox → run `R2O_Model.lua` in Octane if the file is in use.
+- Change a detailed model: edit in Blender → export with ToolBox → run `R2O_Update_Model.lua` in Octane if the file is in use.
 - Add a kind of component: simple model on a sublayer of `R2O` in Rhino → send it to Blender as reference (see below) → build the detailed model → export with ToolBox → send points from Rhino with R2O → apply the points in Octane and connect the USD.
 - How to send the simple model: `RBModels` sends one layer at a time and replaces the previous main model in Blender. If Blender already has a main model, send the simple model with `RBObjects` and add it with Import Objects, so both stay. Use `RBModels layer="R2O"` only when you need just the components.
 
@@ -185,7 +185,7 @@ bpy.ops.loopflow_toolbox.export_selected_scene_usd(directory=folder)
 | Names end in `.001` | Blender does not allow duplicate names. A `.001` on references inside `R2B` is harmless. Collections to be exported need the exact name; see ToolBox in section 3 |
 | A light does not appear | The Rhino sublayer and the Blender light have different names, or the point is on the parent layer |
 | Sending lights is blocked | No points on sublayers of `R2B_LT_Points`. This protects the Blender lights from being removed by mistake |
-| The model in Octane is not updated | If the folder has a `_waiting.usdz` file, run `R2O_Model.lua` in Octane |
+| The model in Octane is not updated | If the folder has a `_waiting.usdz` file, run `R2O_Update_Model.lua` in Octane |
 
 ## 8. Rules
 

@@ -208,7 +208,7 @@ def _publish_usdz(source, filepath, retries=3, delay_sec=0.2):
     """完整寫好的檔換成正式檔。回傳實際寫到的路徑。
 
     正式檔正被 Octane 使用時換不掉，改留成同一層的 `名稱_waiting.usdz`，
-    由 R2O 的 `R2O_Model.lua` 在 Octane 內換上。正式檔不受影響。
+    由 R2O 的 `R2O_Update_Model.lua` 在 Octane 內換上。正式檔不受影響。
     """
     stem = os.path.splitext(filepath)[0]
     pending = stem + "_pending.usdz"
@@ -303,7 +303,7 @@ def _run_exports(operator, context, collections, output_dir, move_to_origin):
     if waiting:
         operator.report(
             {"WARNING"},
-            "Saved as {0} because the USDZ is in use. In Octane, run R2O_Model.lua to switch to it, "
+            "Saved as {0} because the USDZ is in use. In Octane, run R2O_Update_Model.lua to switch to it, "
             "or close the USDZ there and export again".format(", ".join(waiting)),
         )
     return count

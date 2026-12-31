@@ -130,7 +130,7 @@ bpy.ops.loopflow_toolbox.export_selected_scene_usd(directory=folder)
 - 名稱只留英文、數字與底線，其他字元變成 `_`。
 - 檔名就是 Collection 名稱。先更新過參照再建高模時，`R2B` 裡已經有同名的 Collection，Blender 會把新的改成 `Stool.001`，檔名就對不上。用 `collection.rename("Stool", mode="ALWAYS")` 把名稱讓給高模，之後更新參照也不會再改變。
 - 高模放在原點製作。原點對應 Rhino 裡 Block 的插入點，或點的位置。方向與 Rhino 的 X、Y、Z 相同，高模的方向要和 Block 定義本身一致（還沒旋轉時的樣子），不是照場景裡已旋轉的參照。尺寸從 Rhino 的 Block 定義量，換算成公尺。
-- Octane 正在使用同一份檔案時，新檔會存成 `名稱_waiting.usdz`。到 Octane 執行 LoopFlow R2O 的 `R2O_Model.lua` 就會換上。
+- Octane 正在使用同一份檔案時，新檔會存成 `名稱_waiting.usdz`。到 Octane 執行 LoopFlow R2O 的 `R2O_Update_Model.lua` 就會換上。
 - Octane 的材質接口跟 Blender 的材質名稱走。更新高模時保持材質名稱不變，接線才會保留。
 - 執行後看資料夾裡的檔案時間，確認匯出了哪些檔案。
 
@@ -150,7 +150,7 @@ bpy.ops.loopflow_toolbox.export_selected_scene_usd(directory=folder)
 3. Rhino `RBLightPush` → Blender Sync Lights。
 
 **三個軟體一起用**（需要 [LoopFlow R2O](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Octane-Sync)）：
-- 改一個高模：Blender 修改 → ToolBox 匯出 → Octane 執行 `R2O_Model.lua`（檔案正在使用時）。
+- 改一個高模：Blender 修改 → ToolBox 匯出 → Octane 執行 `R2O_Update_Model.lua`（檔案正在使用時）。
 - 新增一種構件：Rhino 在 `R2O` 底下建子圖層並放低模 → 送到 Blender 當參照（見下方）→ 建高模 → ToolBox 匯出 → Rhino 用 R2O 送出點位 → Octane 套用點位並接上 USD。
 - 低模怎麼送：`RBModels` 每次只送一個圖層，並取代 Blender 裡上一次的主模型。Blender 已經有主模型時，用 `RBObjects` 送低模，再用 Import Objects 加入，兩邊都會保留。只需要構件時，才用 `RBModels layer="R2O"`。
 
@@ -185,7 +185,7 @@ bpy.ops.loopflow_toolbox.export_selected_scene_usd(directory=folder)
 | 名稱多了 `.001` | Blender 不允許同名。`R2B` 裡的參照多出 `.001` 不影響使用；要匯出的 Collection 必須用正確名稱，改法見第 3 節 ToolBox |
 | 燈沒有出現 | Rhino 子圖層名稱與 Blender 的燈不同名，或點放在上層圖層 |
 | 點位送出被擋下 | `R2B_LT_Points` 子圖層裡沒有點。這是保護，避免誤刪 Blender 的燈 |
-| Octane 裡的模型沒更新 | 資料夾裡有 `_waiting.usdz` 時，在 Octane 執行 `R2O_Model.lua` |
+| Octane 裡的模型沒更新 | 資料夾裡有 `_waiting.usdz` 時，在 Octane 執行 `R2O_Update_Model.lua` |
 
 ## 8. 規則
 

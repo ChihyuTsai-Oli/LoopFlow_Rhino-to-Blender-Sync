@@ -4,7 +4,7 @@
 
 Blender tools for export and organizing. They are installed together with `r2b_sync.zip` from R2B; just enable **R2B ToolBox** in the Add-ons list.
 
-For ToolBox alone, install `r2b_toolbox.zip` from Documents\LoopFlow\Rhino to Blender Sync. On a computer without R2B, download `r2b_toolbox-1.2.0.zip` from the [ToolBox 1.2.0 release](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Blender-Sync/releases/tag/toolbox-1.2.0). Install with **Edit → Preferences → Add-ons → Install from Disk**. Do **not** use Get Extensions. If you have several Blender versions, install it inside the one you use (5.2.1 or later).
+For ToolBox alone, install `r2b_toolbox.zip` from Documents\LoopFlow\Rhino to Blender Sync. On a computer without R2B, download `r2b_toolbox-1.3.0.zip` from the [ToolBox 1.3.0 release](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Blender-Sync/releases/tag/toolbox-1.3.0). Install with **Edit → Preferences → Add-ons → Install from Disk**. Do **not** use Get Extensions. If you have several Blender versions, install it inside the one you use (5.2.1 or later).
 
 Find it under **LoopFlow → ToolBox** in the 3D View. Use **Object Mode**.
 
@@ -26,7 +26,7 @@ The file is named after the collection. If a reference inside `R2B` already uses
 
 After import, Octane material connections follow material names. Renaming a Blender object and exporting again does not break those connections. Renaming a material does, and the sockets must be reconnected.
 
-You can export while the same USDZ is open in Octane. The new file is saved as `Name_waiting.usdz`; run `R2O_Model.lua` from [LoopFlow R2O](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Octane-Sync) in Octane to switch to it. Without R2O, close the file in Octane and export again.
+You can export while the same USDZ is open in Octane. The new file is saved as `Name_waiting.usdz`; run `R2O_Update_Model.lua` from [LoopFlow R2O](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Octane-Sync) in Octane to switch to it. Without R2O, close the file in Octane and export again.
 
 ---
 

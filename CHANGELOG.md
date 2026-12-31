@@ -1,5 +1,27 @@
 # Changelog
 
+## [3.2.0] - 2026-12-31
+
+可以請 AI 協助使用 R2B。把「文件\LoopFlow\Rhino to Blender Sync\AI_GUIDE_TW.md」交給 AI，就能詢問功能；AI 若能連到 Rhino 與 Blender，也可以直接替你送出模型、相機與燈光位置。缺少資料時，AI 會先問你。
+
+R2B ToolBox 更新為 `1.3.0`，並改為隨 R2B 一起安裝。`r2b_sync.zip` 內含 **Rhino to Blender Sync** 與 **R2B ToolBox**，在 Add-ons 清單各自啟用。只要 ToolBox 時，另有 `r2b_toolbox.zip`。
+
+Octane 開著同一份 USDZ 時，ToolBox 也可以匯出。新檔先存成 `名稱_waiting.usdz`，在 Octane 執行 LoopFlow R2O 的 `R2O_Update_Model.lua` 就會換上。匯出失敗時不會再損壞原本的檔案。
+
+修正：匯出後 Rhino 視窗被改名成 `R2B_Active`；自己的 Collection 與 Rhino 圖層同名時會被放進參照；ToolBox 匯出的 USDZ 帶有環境貼圖。
+
+更新後請完全關閉再開 Rhino，執行一次 `RBOpen`，再到 Blender 重新安裝 `r2b_sync.zip` 並重開 Blender。電腦上有多個 Blender 時，每個版本各裝一次。Rhino 8 可以安裝，但不再測試。
+
+An AI can now help you use R2B. Give `Documents\LoopFlow\Rhino to Blender Sync\AI_GUIDE.md` to your AI to ask about features. If the AI can connect to Rhino and Blender, it can also send the model, camera, and light positions for you. It asks you first when information is missing.
+
+R2B ToolBox is updated to `1.3.0` and now installs together with R2B. `r2b_sync.zip` contains both **Rhino to Blender Sync** and **R2B ToolBox**; enable each one in the Add-ons list. For ToolBox alone, use `r2b_toolbox.zip`.
+
+ToolBox can export while Octane has the same USDZ open. The new file is saved as `Name_waiting.usdz`, and running `R2O_Update_Model.lua` from LoopFlow R2O in Octane switches to it. A failed export no longer damages the existing file.
+
+Fixed: exporting renamed the Rhino viewport to `R2B_Active`; your own collection received references when it had the same name as a Rhino layer; USDZ files from ToolBox contained the environment image.
+
+After updating, quit Rhino completely and reopen it, run `RBOpen` once, then install `r2b_sync.zip` in Blender again and restart Blender. If you have more than one Blender, install it in each version. Rhino 8 can install this package but is no longer tested.
+
 ## [toolbox-1.2.0] - 2026-12-26
 
 這次更新修正匯出後 Collection 無法重新顯示的問題。
