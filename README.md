@@ -51,7 +51,7 @@ To get started:
 
 > Use MCP to run `RBOpen` in the Rhino I have open, get the LoopFlow R2B guide for AI, and follow it. Start by telling me the current project status. Do not change anything.
 
-If the AI is only connected to Blender, replace "run `RBOpen` in the Rhino I have open" with "run `bpy.ops.loopflow_r2b_dev.open_health()` in Blender".
+If the AI is only connected to Blender, replace "run `RBOpen` in the Rhino I have open" with "run `bpy.ops.loopflow_r2b_dev.open_health()` in Blender". With only ToolBox installed, use the prompt in the [ToolBox guide](./docs/TOOLBOX.md#working-with-ai) instead.
 
 If your AI cannot connect at all, give it `Documents\LoopFlow\Rhino to Blender Sync\AI_GUIDE.md` and you can still ask about features. If the file is missing, click any toolbar button once and it appears.
 

@@ -51,7 +51,7 @@ Rhino 端裝一份 `.yak`（內含 Blender Sync zip）。跑正式指令後，zi
 
 > 請用 MCP 在我開著的 Rhino 執行 `RBOpen`，取得 LoopFlow R2B 的 AI 操作說明並照著做。先告訴我目前的專案狀態，不要修改任何東西。
 
-只連上 Blender 時，把這句的「Rhino 執行 `RBOpen`」改成「Blender 執行 `bpy.ops.loopflow_r2b_dev.open_health()`」。
+只連上 Blender 時，把這句的「Rhino 執行 `RBOpen`」改成「Blender 執行 `bpy.ops.loopflow_r2b_dev.open_health()`」。只裝 ToolBox 時，改用 [ToolBox 說明](./docs/TOOLBOX_zh-TW.md#可與-ai-協作)的提示句。
 
 AI 不能連線時，把「文件\LoopFlow\Rhino to Blender Sync\AI_GUIDE_TW.md」交給它，也能問功能。檔案不在時，按一次工具列的任一按鈕就會出現。
 

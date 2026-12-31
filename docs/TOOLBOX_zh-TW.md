@@ -28,7 +28,13 @@ Blender 的匯出與整理工具。安裝 R2B 的 `r2b_sync.zip` 時會一起裝
 
 Octane 正開著同一份 USDZ 時也可以匯出。新檔會先存成 `名稱_waiting.usdz`，在 Octane 執行 [LoopFlow R2O](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Octane-Sync) 的 `R2O_Update_Model.lua` 就會換上。沒有安裝 R2O 時，請先在 Octane 關閉該檔，再匯出一次。
 
-也可以請 AI 操作這些工具，或問它怎麼用，見 [可與 AI 協作](../README_zh-TW.md#可與-ai-協作)。
+## 可與 AI 協作
+
+可以請 AI 操作這些工具，或問它怎麼用。先把 Blender 的 MCP 連上你使用的 AI，並開啟檔案副本。每次開新的 AI 對話，先對 AI 說：
+
+> 請用 MCP 在我開著的 Blender 執行 `bpy.ops.loopflow_toolbox.select_all_cols()`，取得 LoopFlow 的 AI 操作說明並照著做。先告訴我目前的檔案狀態，不要修改任何東西。
+
+這時不會真的執行功能，AI 只會拿到說明。只裝 ToolBox 也適用。同時使用 R2B 時，見 [R2B 的說明](../README_zh-TW.md#可與-ai-協作)。
 
 ---
 

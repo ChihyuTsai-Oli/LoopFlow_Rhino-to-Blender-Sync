@@ -207,7 +207,7 @@ The user may ask about a feature, a concept, or what to watch out for, or ask yo
 
 - `ai.guide("overview", "en")`: the whole workflow and where files are
 - `ai.guide("commands", "en")`: what each command and Blender panel button does
-- `ai.guide("toolbox", "en")`: exporting and texture features in R2B ToolBox
+- `ai.guide("toolbox", "en")`: exporting, renaming, grouping, and material isolation in R2B ToolBox
 
 `ai.guide` reads them in both Rhino and Blender.
 

@@ -207,7 +207,7 @@ print(ai.run("export_selected_scene_usd", directory=folder))
 
 - `ai.guide("overview")`：完整流程與檔案位置
 - `ai.guide("commands")`：每個指令與 Blender 面板按鈕的用途
-- `ai.guide("toolbox")`：R2B ToolBox 的匯出與貼圖功能
+- `ai.guide("toolbox")`：R2B ToolBox 的匯出、命名、群組與材質獨立功能
 
 在 Rhino 或 Blender 都可以用 `ai.guide` 讀到。
 

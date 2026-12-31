@@ -2,6 +2,7 @@
 """文件入口 URL 與開啟邏輯。"""
 from __future__ import annotations
 
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -60,6 +61,19 @@ class DocsEntryTests(unittest.TestCase):
         self.assertIn("Do **not** use", en)
         self.assertNotIn("尚未發布", zh)
         self.assertNotIn("not published yet", en)
+
+    def test_toolbox_page_prompt_works_without_r2b_sync(self):
+        """只裝 ToolBox 的人照提示句，AI 要呼叫得到 ToolBox 自己的功能。"""
+        source = "".join(
+            path.read_text(encoding="utf-8")
+            for path in (SRC / "blender" / "r2b_toolbox" / "features").rglob("*.py")
+        )
+        for name in ("TOOLBOX_zh-TW.md", "TOOLBOX.md"):
+            text = (REPO / "docs" / name).read_text(encoding="utf-8")
+            found = re.findall(r"`bpy\.ops\.([\w.]+)\(\)`", text)
+            self.assertEqual(len(found), 1, name)
+            self.assertTrue(found[0].startswith("loopflow_toolbox."), name)
+            self.assertIn('bl_idname = "{}"'.format(found[0]), source)
 
 
 if __name__ == "__main__":

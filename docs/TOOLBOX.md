@@ -28,7 +28,13 @@ After import, Octane material connections follow material names. Renaming a Blen
 
 You can export while the same USDZ is open in Octane. The new file is saved as `Name_waiting.usdz`; run `R2O_Update_Model.lua` from [LoopFlow R2O](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Octane-Sync) in Octane to switch to it. Without R2O, close the file in Octane and export again.
 
-An AI can also run these tools for you or explain how they work. See [Working with AI](../README.md#working-with-ai).
+## Working with AI
+
+An AI can run these tools for you or explain how they work. Connect the MCP of Blender to your AI and open a copy of your file. In every new AI conversation, start with this prompt:
+
+> Use MCP to run `bpy.ops.loopflow_toolbox.select_all_cols()` in the Blender I have open, get the LoopFlow guide for AI, and follow it. Start by telling me the current file status. Do not change anything.
+
+The feature itself does not run; the AI only gets the guide. This also works with only ToolBox installed. If you use R2B as well, see [its guide](../README.md#working-with-ai).
 
 ---
 
