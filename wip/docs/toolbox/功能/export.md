@@ -26,12 +26,13 @@
 7. 無 MESH／CURVE／SURFACE／META／FONT 則略過該 Collection。
 8. 兩種匯出寫進同一資料夾時，同名 `.usdz` 會被後寫的覆蓋。
 9. 匯入 Octane 後，已接好的材質線跟材質名稱走。只改物件名稱再匯出，接線仍在。改材質名稱（含 ASCII 改寫後的名字）要重接。
-10. 若 Octane 正開著同一路徑的 USDZ，須先在 Octane 關閉該檔再匯出，否則 Windows 鎖檔會讓寫檔失敗。
+10. 先寫到系統暫存資料夾，完整後拷成同層 `名稱_pending.usdz`，再換成正式檔；USDZ 內部檔名仍是正式名稱。
+11. 正式檔正被 Octane 使用時，改留成 `名稱_waiting.usdz`，正式檔不動，以 WARNING 說明。由 R2O 的 `R2O_Model.lua` 在 Octane 內換上（契約見 R2O `資料契約.md`）；沒有 R2O 就關檔再匯出。下次成功匯出會刪掉過期的 waiting。`run_collection_export` 仍回傳 (True, 實際路徑)。
 
 ## 失敗
 
 - 未勾選任何 Collection：報錯，不開資料夾。
-- 目標 `.usdz` 被 Octane 或其他程式開著：寫檔失敗；位置、顯示與名稱仍會還原。
+- Blender 沒寫出檔案：報錯，既有正式檔不動。
 - 中途例外：位置、暫時打開的顯示與暫時改過的名稱仍會還原，並以英文報錯。Export 有 Undo。
 
 ## 卸載

@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import ast
 import compileall
+import os
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -120,6 +122,54 @@ class ToolboxAddonTests(unittest.TestCase):
         self.assertEqual(ns["usd_safe_name"]("Shader Ball"), "Shader_Ball")
         self.assertEqual(ns["usd_safe_name"]("Cube"), "Cube")
         self.assertEqual(ns["usd_safe_name"](""), "unnamed")
+
+    def _publish_fn(self):
+        import os, shutil, time
+
+        export_py = (ADDON / "features" / "export" / "__init__.py").read_text(encoding="utf-8")
+        start = export_py.index("def _publish_usdz")
+        end = export_py.index("def run_collection_export")
+        ns = {"os": os, "shutil": shutil, "time": time}
+        exec(export_py[start:end], ns)
+        return ns["_publish_usdz"]
+
+    def test_publish_replaces_file_and_clears_waiting(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "temp.usdz"
+            source.write_bytes(b"new")
+            out = Path(tmp) / "out"
+            out.mkdir()
+            final = out / "Chair.usdz"
+            final.write_bytes(b"old")
+            (out / "Chair_waiting.usdz").write_bytes(b"stale")
+            self.assertEqual(self._publish_fn()(str(source), str(final)), str(final))
+            self.assertEqual(final.read_bytes(), b"new")
+            self.assertEqual([p.name for p in out.iterdir()], ["Chair.usdz"])
+
+    @unittest.skipUnless(os.name == "nt", "Windows file locks")
+    def test_publish_waits_when_file_is_in_use(self):
+        import ctypes
+        from ctypes import wintypes
+
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "temp.usdz"
+            source.write_bytes(b"new")
+            out = Path(tmp) / "out"
+            out.mkdir()
+            final = out / "Chair.usdz"
+            final.write_bytes(b"old")
+            create = ctypes.windll.kernel32.CreateFileW
+            create.restype = wintypes.HANDLE
+            # 與 Octane 相同：別人可讀，不能換掉
+            handle = create(str(final), 0x80000000, 1, None, 3, 0x80, None)
+            try:
+                result = self._publish_fn()(str(source), str(final), delay_sec=0.01)
+            finally:
+                ctypes.windll.kernel32.CloseHandle(wintypes.HANDLE(handle))
+            self.assertEqual(result, str(out / "Chair_waiting.usdz"))
+            self.assertEqual(final.read_bytes(), b"old")
+            self.assertEqual((out / "Chair_waiting.usdz").read_bytes(), b"new")
+            self.assertFalse((out / "Chair_pending.usdz").exists())
 
     def test_addon_compiles(self):
         self.assertTrue(compileall.compile_dir(str(ADDON), quiet=1))

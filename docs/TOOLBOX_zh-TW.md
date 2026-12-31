@@ -20,7 +20,7 @@
 
 匯入 Octane 後，已接好的材質線跟材質名稱走。只改 Blender 物件名稱再匯出，不會拆掉這些接線。改了材質名稱，就要在 Octane 重接。
 
-若 Octane 正開著同一路徑的 USDZ，請先在 Octane 關閉該檔，再從 Blender 匯出，然後重新載入。否則匯出會失敗。
+Octane 正開著同一份 USDZ 時也可以匯出。新檔會先存成 `名稱_waiting.usdz`，在 Octane 執行 [LoopFlow R2O](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Octane-Sync) 的 `R2O_Model.lua` 就會換上。沒有安裝 R2O 時，請先在 Octane 關閉該檔，再匯出一次。
 
 ---
 

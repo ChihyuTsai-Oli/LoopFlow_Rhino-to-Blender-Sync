@@ -20,7 +20,7 @@ An optional Blender add-on installed separately from R2B Sync. Download `r2b_too
 
 After import, Octane material connections follow material names. Renaming a Blender object and exporting again does not break those connections. Renaming a material does, and the sockets must be reconnected.
 
-If Octane already has that USDZ open at the same path, close the file in Octane first, then export from Blender and load it again. Otherwise the export fails.
+You can export while the same USDZ is open in Octane. The new file is saved as `Name_waiting.usdz`; run `R2O_Model.lua` from [LoopFlow R2O](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Octane-Sync) in Octane to switch to it. Without R2O, close the file in Octane and export again.
 
 ---
 

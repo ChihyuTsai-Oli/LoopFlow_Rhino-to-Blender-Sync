@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import os
+import shutil
+import tempfile
+import time
 
 import bpy
 from mathutils import Vector
@@ -201,8 +204,34 @@ def _restore_export_names(planned):
         block.name = original
 
 
+def _publish_usdz(source, filepath, retries=3, delay_sec=0.2):
+    """完整寫好的檔換成正式檔。回傳實際寫到的路徑。
+
+    正式檔正被 Octane 使用時換不掉，改留成同一層的 `名稱_waiting.usdz`，
+    由 R2O 的 `R2O_Model.lua` 在 Octane 內換上。正式檔不受影響。
+    """
+    stem = os.path.splitext(filepath)[0]
+    pending = stem + "_pending.usdz"
+    waiting = stem + "_waiting.usdz"
+    shutil.copyfile(source, pending)
+    for attempt in range(retries):
+        try:
+            os.replace(pending, filepath)
+        except PermissionError:
+            time.sleep(delay_sec * (attempt + 1))
+            continue
+        if os.path.exists(waiting):
+            os.remove(waiting)
+        return filepath
+    os.replace(pending, waiting)
+    return waiting
+
+
 def run_collection_export(context, target_col, output_dir, move_to_origin=True):
-    """匯出單一頂層 Collection。不改其他集合的顯示。回傳 (成功, 路徑或原因)。"""
+    """匯出單一頂層 Collection。不改其他集合的顯示。回傳 (成功, 路徑或原因)。
+
+    正式檔使用中時仍算成功，路徑是 `名稱_waiting.usdz`。
+    """
     all_objs = get_all_objects_in_collection(target_col)
     geo_objs = [obj for obj in all_objs if obj.type in _GEO_TYPES]
     if not geo_objs:
@@ -214,6 +243,9 @@ def run_collection_export(context, target_col, output_dir, move_to_origin=True):
     visibility = _capture_target_visibility(context, target_col)
     pos_history = {}
     name_plan = []
+    # 先寫到暫存資料夾：檔案寫完整才換上，USDZ 內部檔名也維持正式名稱。
+    temp_dir = tempfile.mkdtemp(prefix="loopflow_toolbox_")
+    temp_path = os.path.join(temp_dir, os.path.basename(filepath))
     try:
         # VIEWPORT 會略過視埠中隱藏的物件，只暫時打開目標樹。
         _reveal_target(visibility)
@@ -223,7 +255,7 @@ def run_collection_export(context, target_col, output_dir, move_to_origin=True):
             context.view_layer.update()
         name_plan = _apply_export_names(target_col)
         bpy.ops.wm.usd_export(
-            filepath=filepath,
+            filepath=temp_path,
             collection=target_col.name,
             export_animation=False,
             export_uvmaps=True,
@@ -232,6 +264,9 @@ def run_collection_export(context, target_col, output_dir, move_to_origin=True):
             use_instancing=True,
             evaluation_mode="VIEWPORT",
         )
+        if not os.path.isfile(temp_path):
+            return False, "Blender did not write the USDZ"
+        return True, _publish_usdz(temp_path, filepath)
     except Exception as exc:
         return False, str(exc)
     finally:
@@ -239,7 +274,7 @@ def run_collection_export(context, target_col, output_dir, move_to_origin=True):
         restore_roots_from_history(all_objs, pos_history)
         _restore_target(visibility)
         context.view_layer.update()
-    return True, filepath
+        shutil.rmtree(temp_dir, ignore_errors=True)
 
 
 def _selected_collections(context, prop_name):
@@ -250,17 +285,26 @@ def _selected_collections(context, prop_name):
 def _run_exports(operator, context, collections, output_dir, move_to_origin):
     count = 0
     errors = []
+    waiting = []
     for col in collections:
         success, info = run_collection_export(
             context, col, output_dir, move_to_origin=move_to_origin
         )
         if success:
             count += 1
+            if info.endswith("_waiting.usdz"):
+                waiting.append(os.path.basename(info))
         elif info != "Empty":
             errors.append("{0}: {1}".format(col.name, info))
     if errors:
         operator.report({"ERROR"}, "USD export failed: {0}".format("; ".join(errors)))
         return {"CANCELLED"}
+    if waiting:
+        operator.report(
+            {"WARNING"},
+            "Saved as {0} because the USDZ is in use. In Octane, run R2O_Model.lua to switch to it, "
+            "or close the USDZ there and export again".format(", ".join(waiting)),
+        )
     return count
 
 
