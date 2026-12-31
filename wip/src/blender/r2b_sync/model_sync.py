@@ -18,6 +18,7 @@ _srcpath.ensure_src()
 
 from foundation.block_payload import (
     USERSTRING_DEF_ID,
+    layer_collection,
     parse_blocks_payload,
     relative_xform,
     rhino_mat4_translation_scaled,
@@ -161,13 +162,6 @@ def _import_unit_scale(context, filepath: str) -> float:
     ) / context.scene.unit_settings.scale_length
 
 
-def _collection_for_layer(layer_full: str):
-    leaf = (layer_full or "").split("::")[-1].strip()
-    if not leaf:
-        return None
-    return bpy.data.collections.get(leaf)
-
-
 def apply_block_instances(context, work_folder: str, model_path: str) -> str:
     """依 R2B_blocks.json 對原型做關聯複製。"""
     path = str(resolve_blocks_json_from_work_folder(work_folder))
@@ -206,7 +200,7 @@ def apply_block_instances(context, work_folder: str, model_path: str) -> str:
             if rel is None:
                 continue
             mat = _mat4_to_blender(rel, scale)
-            dest = _collection_for_layer(copy.get("layer") or "")
+            dest = layer_collection(bpy.data.collections.get("R2B"), copy.get("layer") or "")
             for proto in proto_objs:
                 dup = proto.copy()
                 dup.data = proto.data

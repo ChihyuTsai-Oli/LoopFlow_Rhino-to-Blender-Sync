@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any, List, Mapping, Optional, Sequence
 
@@ -175,3 +176,26 @@ def rhino_mat4_translation_scaled(m: Sequence[float], scale: float) -> List[floa
     out[7] *= float(scale)
     out[11] *= float(scale)
     return out
+
+
+def layer_collection(root, layer_full: str):
+    """在 R2B 集合底下，依圖層完整路徑找對應的集合；找不到回傳 None。
+
+    只在 root 底下找：使用者自己的集合可能和 Rhino 圖層同名，不能把參照放進去。
+    那時 Blender 會把這邊的集合改名成 `名稱.001`，所以也接受這種尾碼。
+    """
+
+    def child(parent, name: str):
+        for exact in (True, False):
+            for item in parent.children:
+                if item.name == name or (
+                    not exact and re.fullmatch(re.escape(name) + r"\.\d{3,}", item.name)
+                ):
+                    return item
+        return None
+
+    names = [part.strip() for part in (layer_full or "").split("::")]
+    found = root
+    for name in ["Layers", *names]:
+        found = child(found, name) if found is not None and name else None
+    return found

@@ -18,6 +18,8 @@ An optional Blender add-on installed separately from R2B Sync. Download `r2b_too
 | **Delete Objects From Group** | Delete the active parent while keeping its children. |
 | **Material Isolator** | Give selected Meshes separate materials so instances can look different. |
 
+The file is named after the collection. If a reference inside `R2B` already uses the name, Blender adds `.001` to yours. Rename the reference first, then give the collection you export its exact name.
+
 After import, Octane material connections follow material names. Renaming a Blender object and exporting again does not break those connections. Renaming a material does, and the sockets must be reconnected.
 
 You can export while the same USDZ is open in Octane. The new file is saved as `Name_waiting.usdz`; run `R2O_Model.lua` from [LoopFlow R2O](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Octane-Sync) in Octane to switch to it. Without R2O, close the file in Octane and export again.

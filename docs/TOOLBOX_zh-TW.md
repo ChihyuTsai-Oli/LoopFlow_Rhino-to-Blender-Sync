@@ -18,6 +18,8 @@
 | **Delete Objects From Group** | 刪除作用中的父物件，保留子物件。 |
 | **Material Isolator** | 為選取 Mesh 建立獨立材質，方便實例使用不同外觀。 |
 
+檔名就是 Collection 名稱。名稱被 `R2B` 裡的參照占用時，Blender 會自動加上 `.001`；請先把參照改成別的名稱，再把要匯出的 Collection 改回正確名稱。
+
 匯入 Octane 後，已接好的材質線跟材質名稱走。只改 Blender 物件名稱再匯出，不會拆掉這些接線。改了材質名稱，就要在 Octane 重接。
 
 Octane 正開著同一份 USDZ 時也可以匯出。新檔會先存成 `名稱_waiting.usdz`，在 Octane 執行 [LoopFlow R2O](https://github.com/ChihyuTsai-Oli/LoopFlow_Rhino-to-Octane-Sync) 的 `R2O_Model.lua` 就會換上。沒有安裝 R2O 時，請先在 Octane 關閉該檔，再匯出一次。

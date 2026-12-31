@@ -11,6 +11,7 @@ if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
 from foundation.block_payload import (
+    layer_collection,
     build_blocks_payload,
     mat4_identity,
     mat4_invert,
@@ -79,6 +80,32 @@ class BlocksPayloadTests(unittest.TestCase):
             }
         )
         self.assertIsNotNone(err)
+
+
+class LayerCollectionTests(unittest.TestCase):
+    """使用者集合與 Rhino 圖層同名時，Block 參照仍只能放在 R2B 底下。"""
+
+    @staticmethod
+    def _col(name, *children):
+        from types import SimpleNamespace
+
+        return SimpleNamespace(name=name, children=list(children))
+
+    def test_follows_full_path_and_accepts_blender_suffix(self):
+        c = self._col
+        stool, other = c("Stool.001"), c("Stool.002")
+        root = c("R2B", c("Layers", c("R2O", c("Props", stool), c("Old", other))))
+        self.assertIs(layer_collection(root, "R2O::Props::Stool"), stool)
+        self.assertIs(layer_collection(root, "R2O::Old::Stool"), other)
+
+    def test_exact_name_wins_and_missing_is_none(self):
+        c = self._col
+        exact = c("Chair")
+        root = c("R2B", c("Layers", c("Chair.001"), exact))
+        self.assertIs(layer_collection(root, "Chair"), exact)
+        for path in ("Table", "Chair::Leg", ""):
+            self.assertIsNone(layer_collection(root, path))
+        self.assertIsNone(layer_collection(None, "Chair"))
 
 
 if __name__ == "__main__":

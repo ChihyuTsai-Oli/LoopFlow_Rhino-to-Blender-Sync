@@ -110,6 +110,8 @@ bpy.ops.loopflow_toolbox.export_selected_scene_usd(directory=folder)
 - 每個勾選的 Collection 輸出一份 `Collection名稱.usdz`，匯出後 Blender 裡的位置會還原。
 - 一個構件由多個零件組成時，在原點建模並用 Export as Scene。用 Export as Objects 會讓零件疊在一起，除非先把零件掛到同一個父物件。
 - 名稱只留英文、數字與底線，其他字元變成 `_`。
+- 檔名就是 Collection 名稱。先更新過參照再建高模時，`R2B` 裡已經有同名的 Collection，Blender 會把新的改成 `Stool.001`，檔名就對不上。用 `collection.rename("Stool", mode="ALWAYS")` 把名稱讓給高模，之後更新參照也不會再改變。
+- 高模放在原點製作。原點對應 Rhino 裡 Block 的插入點，或點的位置。
 - Octane 正在使用同一份檔案時，新檔會存成 `名稱_waiting.usdz`。到 Octane 執行 LoopFlow R2O 的 `R2O_Model.lua` 就會換上。
 - 執行後看資料夾裡的檔案時間，確認匯出了哪些檔案。
 
@@ -160,7 +162,7 @@ bpy.ops.loopflow_toolbox.export_selected_scene_usd(directory=folder)
 | Blender 更新後沒變化 | 看 `ai.status` 的 `files.models.updated`。時間沒變＝Rhino 沒有送出；有變＝檢查 Work Folder |
 | 模型少了東西 | 不在選的圖層底下、圖層路徑含 `//`，或類別沒選（點與曲線預設不匯出） |
 | 調好的材質變回灰色 | 用了 Sync Models，不能用復原救回。Blender 還沒存檔的話，不存檔重新開啟就會回到之前。之後改用 Update Models |
-| 物件名稱多了 `.001` | Blender 不允許同名。自己做的物件不要和 Rhino 的物件同名 |
+| 名稱多了 `.001` | Blender 不允許同名。`R2B` 裡的參照多出 `.001` 不影響使用；要匯出的 Collection 必須用正確名稱，改法見第 3 節 ToolBox |
 | 燈沒有出現 | Rhino 子圖層名稱與 Blender 的燈不同名，或點放在上層圖層 |
 | 點位送出被擋下 | `R2B_LT_Points` 子圖層裡沒有點。這是保護，避免誤刪 Blender 的燈 |
 | Octane 裡的模型沒更新 | 資料夾裡有 `_waiting.usdz` 時，在 Octane 執行 `R2O_Model.lua` |

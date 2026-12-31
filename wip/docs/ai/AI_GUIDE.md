@@ -110,6 +110,8 @@ bpy.ops.loopflow_toolbox.export_selected_scene_usd(directory=folder)
 - Each checked collection becomes one `CollectionName.usdz`. Positions in Blender are restored afterwards.
 - For a component made of several parts, model it at the origin and use Export as Scene. Export as Objects would stack the parts, unless they share one parent.
 - Names keep letters, digits and underscores. Everything else becomes `_`.
+- The file is named after the collection. If the reference was updated before the detailed model was created, `R2B` already has a collection of that name, so Blender names the new one `Stool.001` and the file no longer matches. Use `collection.rename("Stool", mode="ALWAYS")` to give the name to the detailed model. Later updates of the reference will not change it.
+- Build the detailed model at the origin. The origin matches the insertion point of the Rhino block, or the point itself.
 - If Octane is using the file, the new one is kept as `Name_waiting.usdz`. Run `R2O_Model.lua` from LoopFlow R2O in Octane to switch.
 - Check file times in the folder afterwards to confirm what was exported.
 
@@ -160,7 +162,7 @@ bpy.ops.loopflow_toolbox.export_selected_scene_usd(directory=folder)
 | Nothing changes in Blender | Check `files.models.updated` in `ai.status`. Unchanged time: Rhino has not sent it. Changed time: check the Work Folder |
 | Parts of the model are missing | Not under the chosen layer, `//` in the layer path, or the kind is not included (points and curves are off by default) |
 | Adjusted materials turned gray | Sync Models was used. Undo cannot restore them. If Blender has not been saved, reopen the file without saving. Use Update Models from now on |
-| Object names end in `.001` | Blender does not allow duplicate names. Do not give your own objects the names of Rhino objects |
+| Names end in `.001` | Blender does not allow duplicate names. A `.001` on references inside `R2B` is harmless. Collections to be exported need the exact name; see ToolBox in section 3 |
 | A light does not appear | The Rhino sublayer and the Blender light have different names, or the point is on the parent layer |
 | Sending lights is blocked | No points on sublayers of `R2B_LT_Points`. This protects the Blender lights from being removed by mistake |
 | The model in Octane is not updated | If the folder has a `_waiting.usdz` file, run `R2O_Model.lua` in Octane |
